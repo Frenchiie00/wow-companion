@@ -41,7 +41,7 @@ test('all slot views and checklist controls work',async({page})=>{
       expect(slotCount).toBeGreaterThan(10);
       for(let i=0;i<slotCount;i++){
         await page.locator('.slots button').nth(i).click();
-        await expect(page.locator('#content h2').last()).toContainText('recommendations');
+        await expect(page.locator('#content h2').last()).toContainText('Top 5 · ');
       }
     }
   }
@@ -55,6 +55,34 @@ test('all slot views and checklist controls work',async({page})=>{
   expect(errors).toEqual([]);
 });
 
+
+test('BiS item entries have Forever source, Mobalytics, and Classic-only reference links',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url);
+ for(const cls of [0,1]){
+   await page.locator('#classes button').nth(cls).click();
+   for(const mode of [0,1,2]){
+     await page.locator('#modes button').nth(mode).click();
+     await page.locator('#sections button').nth(0).click();
+     const count=await page.locator('.slots button').count();
+     for(let i=0;i<count;i++){
+       await page.locator('.slots button').nth(i).click();
+       const cards=page.locator('.item');
+       expect(await cards.count()).toBeGreaterThan(0);
+       for(const card of await cards.all()){
+         await card.locator('summary').click();
+         const links=await card.locator('.item-source-links a').evaluateAll(a=>a.map(x=>({text:x.textContent,url:x.href})));
+         expect(links.length).toBe(3);
+         expect(links[0].url).toMatch(/foreverdb\.net|questcorehq\.com\/wowdb\/forever|gearinsight\.app\/wow\/en\/forever|google\.com\/search/);
+         expect(links[1].url).toContain('mobalytics.gg/wow-forever/');
+         expect(links[2].url).toContain('wowhead.com/classic/');
+         expect(links.every(l=>!(/wowhead.com\/(retail|item=)/.test(l.url)))).toBeTruthy();
+       }
+     }
+   }
+ }
+ expect(errors).toEqual([]);
+});
 
 test('rotation priorities and exact Fury Visor icon load',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
