@@ -1,12 +1,12 @@
 {
   "version": 1,
   "source": "WoW Classic Item Caches, Forever first, exact-name matching",
-  "generatedAt": "2026-12-16 (manual source correction)",
+  "generatedAt": "2026-12-16T20:20:44.301Z",
   "stats": {
-    "uniqueItems": 275,
-    "matchedForever": 205,
-    "matchedClassic": 3,
-    "unresolved": 67
+    "uniqueItems": 310,
+    "matchedForever": 257,
+    "matchedClassic": 5,
+    "unresolved": 48
   },
   "icons": {
     "Lionheart Helm": {
@@ -15,23 +15,29 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Eye of Rend": {
-      "icon": "inv_helmet_46",
-      "id": 12587,
-      "source": "Forever",
-      "rarity": 3
-    },
     "Fury Visor": {
       "icon": "inv_helmet_01",
       "id": 20521,
       "source": "Forever",
       "rarity": 3
     },
-    "Crown of Tyranny": {
-      "icon": "inv_helmet_03",
-      "id": 13359,
+    "Scarlet Executioner's Guise": {
+      "icon": "inv_helmet_41",
+      "id": 284086,
       "source": "Forever",
       "rarity": 3
+    },
+    "Eye of Rend": {
+      "icon": "inv_helmet_46",
+      "id": 12587,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Crown of Heroism": {
+      "icon": "inv_helmet_02",
+      "id": 226860,
+      "source": "Forever",
+      "rarity": 4
     },
     "Mark of Fordring": {
       "icon": "inv_jewelry_talisman_07",
@@ -45,15 +51,27 @@
       "source": "Forever",
       "rarity": 4
     },
+    "Artifact Seeker's Pendant": {
+      "icon": "trade_archaeology_pendant-of-the-aqir",
+      "id": 277202,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Skibi's Pendant": {
+      "icon": "inv_jewelry_amulet_07",
+      "id": 13089,
+      "source": "Forever",
+      "rarity": 3
+    },
     "Beads of Ogre Might": {
       "icon": "inv_jewelry_amulet_05",
       "id": 22150,
       "source": "Forever",
       "rarity": 3
     },
-    "Emberfury Talisman": {
-      "icon": "inv_jewelry_necklace_05",
-      "id": 12929,
+    "Premier Plate Pauldrons": {
+      "icon": "inv_shoulder_20",
+      "id": 272741,
       "source": "Forever",
       "rarity": 3
     },
@@ -63,15 +81,9 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Highlander's Plate Spaulders": {
-      "icon": "inv_shoulder_01",
-      "id": 20057,
-      "source": "Forever",
-      "rarity": 4
-    },
-    "Death's Clutch": {
-      "icon": "inv_shoulder_25",
-      "id": 14503,
+    "Dark Warder's Pauldrons": {
+      "icon": "inv_shoulder_07",
+      "id": 22241,
       "source": "Forever",
       "rarity": 3
     },
@@ -87,15 +99,27 @@
       "source": "Forever",
       "rarity": 3
     },
+    "Deathguard's Cloak": {
+      "icon": "inv_misc_cape_02",
+      "id": 20068,
+      "source": "Forever",
+      "rarity": 4
+    },
     "Blackveil Cape": {
       "icon": "inv_misc_cape_18",
       "id": 11626,
       "source": "Forever",
       "rarity": 3
     },
-    "Cape of the Black Baron": {
-      "icon": "inv_misc_cape_20",
-      "id": 13340,
+    "Shroud of Domination": {
+      "icon": "inv_misc_cape_19",
+      "id": 22337,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Heliotrope Cloak": {
+      "icon": "inv_misc_cape_02",
+      "id": 18496,
       "source": "Forever",
       "rarity": 3
     },
@@ -105,21 +129,27 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Dawn Armor": {
-      "icon": "inv_chest_leather_08",
-      "id": 252483,
+    "Savage Gladiator Chain": {
+      "icon": "inv_chest_chain_15",
+      "id": 11726,
       "source": "Forever",
-      "rarity": 4
-    },
-    "Breastplate of Bloodthirst": {
-      "icon": "inv_chest_chain_13",
-      "id": 12757,
-      "source": "Classic Era",
       "rarity": 4
     },
     "Tombstone Breastplate": {
       "icon": "inv_chest_chain_17",
       "id": 13944,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Breastplate of Heroism": {
+      "icon": "inv_chest_plate03",
+      "id": 21997,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Ogre Forged Hauberk": {
+      "icon": "inv_chest_chain_12",
+      "id": 18530,
       "source": "Forever",
       "rarity": 3
     },
@@ -129,21 +159,27 @@
       "source": "Forever",
       "rarity": 3
     },
+    "Forest Stalker's Bracers": {
+      "icon": "inv_bracer_12",
+      "id": 19587,
+      "source": "Forever",
+      "rarity": 4
+    },
     "Vambraces of the Sadist": {
       "icon": "inv_bracer_17",
       "id": 13400,
       "source": "Forever",
       "rarity": 3
     },
-    "Bracers of the Eclipse": {
-      "icon": "inv_bracer_07",
-      "id": 18375,
+    "Spike Crested Bracers": {
+      "icon": "inv_bracer_08",
+      "id": 280061,
       "source": "Forever",
       "rarity": 3
     },
-    "Deepfury Bracers": {
+    "Bracers of the Eclipse": {
       "icon": "inv_bracer_07",
-      "id": 13120,
+      "id": 18375,
       "source": "Forever",
       "rarity": 3
     },
@@ -159,6 +195,12 @@
       "source": "Forever",
       "rarity": 4
     },
+    "Gauntlets of Heroism": {
+      "icon": "inv_gauntlets_26",
+      "id": 21998,
+      "source": "Forever",
+      "rarity": 4
+    },
     "Timbermaw Brawlers": {
       "icon": "inv_gauntlets_26",
       "id": 19049,
@@ -171,21 +213,27 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Reiver Claws": {
-      "icon": "inv_gauntlets_29",
-      "id": 13162,
-      "source": "Forever",
-      "rarity": 3
-    },
     "Valiant's Waistguard": {
       "icon": "inv_belt_33",
       "id": 272403,
       "source": "Forever",
       "rarity": 4
     },
+    "Might of the Timbermaw": {
+      "icon": "inv_belt_09",
+      "id": 19044,
+      "source": "Forever",
+      "rarity": 3
+    },
     "Highlander's Plate Girdle": {
       "icon": "inv_belt_14",
       "id": 20041,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Cloudrunner Girdle": {
+      "icon": "inv_belt_10",
+      "id": 13252,
       "source": "Forever",
       "rarity": 3
     },
@@ -195,29 +243,23 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Warpwood Binding": {
-      "icon": "inv_belt_34",
-      "id": 18393,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Brigam Girdle": {
-      "icon": "inv_belt_33",
-      "id": 13142,
-      "source": "Forever",
-      "rarity": 3
-    },
     "Devilsaur Leggings": {
       "icon": "inv_pants_wolf",
       "id": 15062,
       "source": "Forever",
       "rarity": 3
     },
-    "Warbear Woolies": {
-      "icon": "inv_pants_wolf",
-      "id": 15065,
+    "Sentinel's Chain Leggings": {
+      "icon": "inv_pants_03",
+      "id": 22748,
       "source": "Forever",
-      "rarity": 3
+      "rarity": 4
+    },
+    "Outrider's Plate Legguards": {
+      "icon": "inv_pants_plate_20",
+      "id": 22651,
+      "source": "Forever",
+      "rarity": 4
     },
     "Cloudkeeper Legplates": {
       "icon": "inv_pants_04",
@@ -225,9 +267,15 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Handcrafted Mastersmith Leggings": {
-      "icon": "inv_pants_04",
-      "id": 13498,
+    "Warbear Woolies": {
+      "icon": "inv_pants_wolf",
+      "id": 15065,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Premier Plate Boots": {
+      "icon": "inv_boots_plate_09",
+      "id": 272716,
       "source": "Forever",
       "rarity": 3
     },
@@ -237,11 +285,11 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Bloodmail Boots": {
-      "icon": "inv_boots_01",
-      "id": 14616,
+    "Battleboots of Heroism": {
+      "icon": "inv_boots_plate_03",
+      "id": 226857,
       "source": "Forever",
-      "rarity": 3
+      "rarity": 4
     },
     "Windreaver Greaves": {
       "icon": "inv_boots_plate_04",
@@ -249,27 +297,9 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Cutthroat's Signet": {
-      "icon": "inv_jewelry_ring_01",
-      "id": 272408,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Painweaver Band": {
-      "icon": "inv_jewelry_ring_18",
-      "id": 13098,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Blackstone Ring": {
-      "icon": "inv_jewelry_ring_17",
-      "id": 17713,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Tarnished Elven Ring": {
-      "icon": "inv_jewelry_ring_13",
-      "id": 18500,
+    "Defiler's Lamellar Greaves": {
+      "icon": "inv_boots_plate_04",
+      "id": 20181,
       "source": "Forever",
       "rarity": 3
     },
@@ -279,9 +309,33 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Protector's Band": {
-      "icon": "inv_jewelry_ring_10",
-      "id": 19514,
+    "Magni's Will": {
+      "icon": "inv_jewelry_ring_05",
+      "id": 12548,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Blackstone Ring": {
+      "icon": "inv_jewelry_ring_17",
+      "id": 17713,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Painweaver Band": {
+      "icon": "inv_jewelry_ring_18",
+      "id": 13098,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Legionnaire's Band": {
+      "icon": "inv_jewelry_ring_21",
+      "id": 19510,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Cutthroat's Signet": {
+      "icon": "inv_jewelry_ring_01",
+      "id": 272408,
       "source": "Forever",
       "rarity": 3
     },
@@ -291,11 +345,11 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Blackhand's Breadth": {
-      "icon": "inv_misc_armorkit_09",
-      "id": 13965,
+    "Darkmoon Card: Maelstrom": {
+      "icon": "inv_misc_ticket_tarot_maelstrom_01",
+      "id": 19289,
       "source": "Forever",
-      "rarity": 3
+      "rarity": 4
     },
     "Behemoth Bones": {
       "icon": "inv_misc_bone_01",
@@ -303,15 +357,9 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Darkmoon Card: Maelstrom": {
-      "icon": "inv_misc_ticket_tarot_maelstrom_01",
-      "id": 19289,
-      "source": "Forever",
-      "rarity": 4
-    },
-    "Adaptive Combat Assistant": {
-      "icon": "inv_engineering_90_lightningbox",
-      "id": 272437,
+    "Lucky Shovelnose Tuft": {
+      "icon": "ability_hunter_pet_boar",
+      "id": 280060,
       "source": "Forever",
       "rarity": 3
     },
@@ -321,15 +369,21 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Ironfoe": {
-      "icon": "spell_frost_frostbrand",
-      "id": 11684,
+    "Blackhand's Breadth": {
+      "icon": "inv_misc_armorkit_09",
+      "id": 13965,
       "source": "Forever",
-      "rarity": 4
+      "rarity": 3
     },
     "Persuader": {
       "icon": "inv_hammer_08",
       "id": 22384,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Ironfoe": {
+      "icon": "spell_frost_frostbrand",
+      "id": 11684,
       "source": "Forever",
       "rarity": 4
     },
@@ -339,15 +393,33 @@
       "source": "Forever",
       "rarity": 3
     },
+    "Teebu's Blazing Longsword": {
+      "icon": "inv_sword_22",
+      "id": 1728,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Stormstrike Hammer": {
+      "icon": "inv_hammer_21",
+      "id": 19104,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Flurry Axe": {
+      "icon": "inv_axe_17",
+      "id": 871,
+      "source": "Forever",
+      "rarity": 4
+    },
     "Felstriker": {
       "icon": "inv_weapon_shortblade_25",
       "id": 12590,
       "source": "Forever",
       "rarity": 4
     },
-    "The Jaw Breaker": {
-      "icon": "inv_mace_15",
-      "id": 22322,
+    "Dal'Rend's Tribal Guardian": {
+      "icon": "inv_sword_40",
+      "id": 12939,
       "source": "Forever",
       "rarity": 3
     },
@@ -357,15 +429,9 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Stormstrike Hammer": {
-      "icon": "inv_hammer_21",
-      "id": 19104,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Blackcrow": {
-      "icon": "inv_weapon_crossbow_04",
-      "id": 12651,
+    "Frostbite": {
+      "icon": "inv_axe_22",
+      "id": 19103,
       "source": "Forever",
       "rarity": 3
     },
@@ -381,45 +447,99 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Helm of Glory": {
-      "icon": "inv_helm_plate_raidwarriorhyjalc60_d_01",
-      "id": 280904,
+    "Precisely Calibrated Boomstick": {
+      "icon": "inv_weapon_rifle_06",
+      "id": 2100,
       "source": "Forever",
       "rarity": 4
     },
-    "Shoulders of Glory": {
-      "icon": "inv_shoulder_plate_raidwarriorhyjalc60_d_01",
-      "id": 273946,
+    "Skypierce Javelin": {
+      "icon": "inv_spear_05",
+      "id": 287070,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Riphook": {
+      "icon": "inv_weapon_bow_08",
+      "id": 12653,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Darkmantle Cap": {
+      "icon": "inv_helmet_41",
+      "id": 22005,
       "source": "Forever",
       "rarity": 4
     },
-    "Eskhandar's Pelt": {
+    "Onyxia Tooth Pendant": {
+      "icon": "inv_jewelry_necklace_09",
+      "id": 18404,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Medallion of the Dawn": {
+      "icon": "inv_jewelry_amulet_04",
+      "id": 22659,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Highlander's Plate Spaulders": {
+      "icon": "inv_shoulder_01",
+      "id": 20057,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Highlander's Lamellar Spaulders": {
+      "icon": "inv_shoulder_01",
+      "id": 20058,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Earthweave Cloak": {
       "icon": "inv_misc_cape_07",
-      "id": 18204,
+      "id": 21187,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Dawn Armor": {
+      "icon": "inv_chest_leather_08",
+      "id": 252483,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Breastplate of Bloodthirst": {
+      "icon": "inv_chest_chain_13",
+      "id": 12757,
       "source": "Classic Era",
       "rarity": 4
     },
-    "Breastplate of Glory": {
-      "icon": "inv_chest_plate_raidwarriorhyjalc60_d_01",
-      "id": 280902,
+    "Deeprock Bracers": {
+      "icon": "inv_bracer_07",
+      "id": 21184,
       "source": "Forever",
       "rarity": 4
     },
-    "Gauntlets of Glory": {
-      "icon": "inv_glove_plate_raidwarriorhyjalc60_d_01",
-      "id": 273945,
+    "Berserker Bracers": {
+      "icon": "inv_bracer_06",
+      "id": 19578,
       "source": "Forever",
       "rarity": 4
     },
-    "Legplates of Glory": {
-      "icon": "inv_pant_plate_raidwarriorhyjalc60_d_01",
-      "id": 273944,
+    "Titanic Leggings": {
+      "icon": "inv_pants_04",
+      "id": 22385,
       "source": "Forever",
       "rarity": 4
     },
-    "Sentinel's Chain Leggings": {
-      "icon": "inv_pants_03",
-      "id": 22748,
+    "Sentinel's Plate Legguards": {
+      "icon": "inv_pants_plate_20",
+      "id": 22672,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Sentinel's Lamellar Legguards": {
+      "icon": "inv_pants_plate_15",
+      "id": 22753,
       "source": "Forever",
       "rarity": 4
     },
@@ -429,27 +549,57 @@
       "source": "Forever",
       "rarity": 4
     },
+    "Protector's Band": {
+      "icon": "inv_jewelry_ring_10",
+      "id": 19514,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Hand of Justice": {
+      "icon": "inv_jewelry_talisman_01",
+      "id": 11815,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Highborne Research Tablet": {
+      "icon": "inv_misc_stonetablet_10",
+      "id": 260205,
+      "source": "Forever",
+      "rarity": 2
+    },
+    "Deathbringer": {
+      "icon": "inv_axe_09",
+      "id": 17068,
+      "source": "Classic Era",
+      "rarity": 4
+    },
+    "Vis'kag the Bloodletter": {
+      "icon": "inv_sword_18",
+      "id": 17075,
+      "source": "Classic Era",
+      "rarity": 4
+    },
+    "Greenhammer": {
+      "icon": "inv_mace_1h_raidhyjalc60_d_01",
+      "id": 279261,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Deep Jungle Rifle": {
+      "icon": "inv_weapon_rifle_04",
+      "id": 280020,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Sorcerer's Crown": {
+      "icon": "inv_crown_02",
+      "id": 22065,
+      "source": "Forever",
+      "rarity": 4
+    },
     "Spellweaver's Turban": {
       "icon": "inv_helmet_62",
       "id": 22267,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Dreadmist Mask": {
-      "icon": "inv_helmet_29",
-      "id": 16698,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "The Postmaster's Band": {
-      "icon": "inv_misc_bandage_15",
-      "id": 13390,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Devout Crown": {
-      "icon": "inv_crown_01",
-      "id": 16693,
       "source": "Forever",
       "rarity": 3
     },
@@ -459,21 +609,15 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Star of Mystaria": {
-      "icon": "inv_jewelry_talisman_08",
-      "id": 12103,
+    "The Postmaster's Band": {
+      "icon": "inv_misc_bandage_15",
+      "id": 13390,
       "source": "Forever",
       "rarity": 3
     },
-    "Jeweled Amulet of Cainwyn": {
-      "icon": "inv_jewelry_amulet_01",
-      "id": 1443,
-      "source": "Forever",
-      "rarity": 4
-    },
-    "Elder Magus Pendant": {
-      "icon": "inv_jewelry_necklace_07",
-      "id": 18397,
+    "Magister's Crown": {
+      "icon": "inv_crown_02",
+      "id": 16686,
       "source": "Forever",
       "rarity": 3
     },
@@ -483,27 +627,57 @@
       "source": "Forever",
       "rarity": 3
     },
+    "Lady Maye's Pendant": {
+      "icon": "inv_jewelry_necklace_08",
+      "id": 14558,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Beads of Ogre Mojo": {
+      "icon": "inv_jewelry_amulet_05",
+      "id": 22149,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Star of Mystaria": {
+      "icon": "inv_jewelry_talisman_08",
+      "id": 12103,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Chains of the Lich": {
+      "icon": "inv_belt_18",
+      "id": 23125,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Sorcerer's Mantle": {
+      "icon": "inv_shoulder_23",
+      "id": 22068,
+      "source": "Forever",
+      "rarity": 3
+    },
     "Mantle of the Timbermaw": {
       "icon": "inv_shoulder_19",
       "id": 19050,
       "source": "Forever",
       "rarity": 3
     },
-    "Devout Mantle": {
-      "icon": "inv_shoulder_02",
-      "id": 16695,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Mantle of the Scarlet Crusade": {
-      "icon": "inv_shoulder_02",
-      "id": 22405,
+    "Shroud of the Nathrezim": {
+      "icon": "inv_shoulder_23",
+      "id": 18720,
       "source": "Forever",
       "rarity": 3
     },
     "Burial Shawl": {
       "icon": "inv_shoulder_05",
       "id": 18681,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Soulstealer Mantle": {
+      "icon": "inv_shoulder_02",
+      "id": 13374,
       "source": "Forever",
       "rarity": 3
     },
@@ -519,9 +693,21 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Archivist Cape": {
-      "icon": "inv_misc_cape_19",
-      "id": 13386,
+    "Spritecaster Cape": {
+      "icon": "inv_misc_cape_20",
+      "id": 11623,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Shroud of the Exile": {
+      "icon": "inv_misc_cape_07",
+      "id": 15421,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Deep Woodlands Cloak": {
+      "icon": "inv_misc_cape_17",
+      "id": 19121,
       "source": "Forever",
       "rarity": 3
     },
@@ -531,27 +717,33 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Embrace of the Wind Serpent": {
-      "icon": "inv_chest_cloth_42",
-      "id": 12462,
-      "source": "Forever",
-      "rarity": 4
-    },
-    "Robes of the Exalted": {
-      "icon": "inv_chest_cloth_08",
-      "id": 13346,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Mooncloth Vest": {
-      "icon": "inv_chest_cloth_08",
-      "id": 14138,
-      "source": "Forever",
-      "rarity": 3
-    },
     "Robes of Dark Summons": {
       "icon": "inv_chest_cloth_25",
       "id": 280057,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Alanna's Embrace": {
+      "icon": "inv_chest_cloth_12",
+      "id": 13314,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Sorcerer's Robes": {
+      "icon": "inv_chest_cloth_25",
+      "id": 22069,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Robe of Everlasting Night": {
+      "icon": "inv_chest_cloth_51",
+      "id": 18385,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Sorcerer's Bindings": {
+      "icon": "inv_jewelry_ring_23",
+      "id": 22063,
       "source": "Forever",
       "rarity": 3
     },
@@ -561,17 +753,29 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Magister's Bindings": {
-      "icon": "inv_jewelry_ring_23",
-      "id": 16683,
+    "Dryad's Wrist Bindings": {
+      "icon": "inv_bracer_13",
+      "id": 19595,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Manacle Cuffs": {
+      "icon": "inv_bracer_13",
+      "id": 11962,
       "source": "Forever",
       "rarity": 3
     },
-    "Nethershine Cuffs": {
-      "icon": "inv_bracer_21b",
-      "id": 254069,
+    "Runecloth Cuffs": {
+      "icon": "inv_bracer_13",
+      "id": 254123,
       "source": "Forever",
-      "rarity": 3
+      "rarity": 2
+    },
+    "Sorcerer's Gauntlets": {
+      "icon": "inv_gauntlets_17",
+      "id": 226930,
+      "source": "Forever",
+      "rarity": 4
     },
     "Gloves of Spell Mastery": {
       "icon": "inv_gauntlets_06",
@@ -579,21 +783,21 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Magister's Gloves": {
-      "icon": "inv_gauntlets_17",
-      "id": 16684,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Devout Gloves": {
-      "icon": "inv_gauntlets_14",
-      "id": 16692,
-      "source": "Forever",
-      "rarity": 3
-    },
     "Hands of Power": {
       "icon": "inv_gauntlets_14",
       "id": 13253,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Mana Shaping Handwraps": {
+      "icon": "inv_gauntlets_17",
+      "id": 22256,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Brightspark Gloves": {
+      "icon": "inv_gauntlets_16",
+      "id": 18387,
       "source": "Forever",
       "rarity": 3
     },
@@ -609,15 +813,27 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Magister's Belt": {
-      "icon": "inv_belt_08",
-      "id": 16685,
+    "Ban'thok Sash": {
+      "icon": "inv_belt_29",
+      "id": 11662,
       "source": "Forever",
       "rarity": 3
     },
-    "Dreadmist Belt": {
-      "icon": "inv_belt_12",
-      "id": 16702,
+    "Highlander's Cloth Girdle": {
+      "icon": "inv_belt_17",
+      "id": 20047,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Dustfeather Sash": {
+      "icon": "inv_belt_11",
+      "id": 12589,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Sorcerer's Leggings": {
+      "icon": "inv_pants_06",
+      "id": 22067,
       "source": "Forever",
       "rarity": 3
     },
@@ -627,11 +843,11 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Magister's Leggings": {
-      "icon": "inv_pants_06",
-      "id": 16687,
+    "Outrider's Silk Leggings": {
+      "icon": "inv_pants_cloth_05",
+      "id": 22747,
       "source": "Forever",
-      "rarity": 3
+      "rarity": 4
     },
     "Spiritshroud Leggings": {
       "icon": "inv_pants_06",
@@ -639,11 +855,23 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Ghostweave Pants": {
-      "icon": "inv_pants_01",
-      "id": 14144,
+    "Magister's Leggings": {
+      "icon": "inv_pants_06",
+      "id": 16687,
       "source": "Forever",
-      "rarity": 2
+      "rarity": 3
+    },
+    "Sorcerer's Boots": {
+      "icon": "inv_boots_02",
+      "id": 22064,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Omnicast Boots": {
+      "icon": "inv_boots_05",
+      "id": 11822,
+      "source": "Forever",
+      "rarity": 3
     },
     "Kayser's Boots of Precision": {
       "icon": "inv_boots_cloth_02",
@@ -657,15 +885,9 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Mooncloth Boots": {
-      "icon": "inv_boots_05",
-      "id": 15802,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Ogreseer Tower Boots": {
-      "icon": "inv_boots_05",
-      "id": 13282,
+    "Venomspew Footpads": {
+      "icon": "inv_boots_cloth_04",
+      "id": 275606,
       "source": "Forever",
       "rarity": 3
     },
@@ -675,9 +897,9 @@
       "source": "Forever",
       "rarity": 3
     },
-    "The Postmaster's Seal": {
-      "icon": "inv_jewelry_ring_23",
-      "id": 13392,
+    "Songstone of Ironforge": {
+      "icon": "inv_jewelry_ring_05",
+      "id": 12543,
       "source": "Forever",
       "rarity": 3
     },
@@ -687,9 +909,9 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Emerald Flame Ring": {
-      "icon": "inv_jewelry_ring_11",
-      "id": 18395,
+    "Band of the Damned": {
+      "icon": "inv_jewelry_ring_17",
+      "id": 276073,
       "source": "Forever",
       "rarity": 3
     },
@@ -699,9 +921,9 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Don Mauricio's Band of Domination": {
-      "icon": "inv_jewelry_ring_16",
-      "id": 22433,
+    "Eye of the Beast": {
+      "icon": "inv_jewelry_talisman_08",
+      "id": 13968,
       "source": "Forever",
       "rarity": 3
     },
@@ -717,33 +939,15 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Eye of the Beast": {
-      "icon": "inv_jewelry_talisman_08",
-      "id": 13968,
-      "source": "Forever",
-      "rarity": 3
-    },
     "Briarwood Reed": {
       "icon": "inv_misc_root_02",
       "id": 12930,
       "source": "Forever",
       "rarity": 3
     },
-    "Darkmoon Card: Blue Dragon": {
-      "icon": "inv_misc_ticket_tarot_bluedragon_01",
-      "id": 19288,
-      "source": "Forever",
-      "rarity": 4
-    },
-    "Mindtap Talisman": {
-      "icon": "inv_battery_02",
-      "id": 18371,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Smolderweb's Eye": {
-      "icon": "inv_misc_gem_pearl_01",
-      "id": 13213,
+    "Zarla's Snack Pouch": {
+      "icon": "inv_misc_bag_06",
+      "id": 276744,
       "source": "Forever",
       "rarity": 3
     },
@@ -753,9 +957,9 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Ironbark Staff": {
-      "icon": "inv_wand_04",
-      "id": 20069,
+    "Headmaster's Charge": {
+      "icon": "inv_jewelry_talisman_12",
+      "id": 13937,
       "source": "Forever",
       "rarity": 4
     },
@@ -765,15 +969,33 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Headmaster's Charge": {
-      "icon": "inv_jewelry_talisman_12",
-      "id": 13937,
+    "Lord Valthalak's Staff of Command": {
+      "icon": "inv_staff_07",
+      "id": 22335,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Wit's Edge": {
+      "icon": "inv_sword_11",
+      "id": 276632,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Sageblade": {
+      "icon": "inv_sword_51",
+      "id": 22383,
       "source": "Forever",
       "rarity": 4
     },
-    "Stoneflower Staff": {
-      "icon": "inv_staff_08",
-      "id": 18353,
+    "Therazane's Touch": {
+      "icon": "inv_misc_branch_01",
+      "id": 19315,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Obsidian Bauble": {
+      "icon": "inv_misc_orb_04",
+      "id": 18316,
       "source": "Forever",
       "rarity": 3
     },
@@ -783,27 +1005,15 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Obsidian Bauble": {
-      "icon": "inv_misc_orb_04",
-      "id": 18316,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Wand of Arcane Potency": {
-      "icon": "inv_wand_02",
-      "id": 18338,
-      "source": "Forever",
-      "rarity": 3
-    },
-    "Ritssyn's Wand of Bad Mojo": {
+    "Scepter of Interminable Focus": {
       "icon": "inv_wand_07",
-      "id": 22408,
+      "id": 22329,
       "source": "Forever",
       "rarity": 3
     },
-    "Jaina's Firestarter": {
-      "icon": "inv_wand_09",
-      "id": 13064,
+    "Personal Spellbook": {
+      "icon": "inv_misc_book_11",
+      "id": 221344,
       "source": "Forever",
       "rarity": 3
     },
@@ -813,15 +1023,45 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Manaflare Crown": {
-      "icon": "inv_helm_cloth_raidmagehyjalc60_d_01",
-      "id": 280455,
+    "Ritssyn's Wand of Bad Mojo": {
+      "icon": "inv_wand_07",
+      "id": 22408,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Felflick's Fire Flicker": {
+      "icon": "inv_wand_11",
+      "id": 275837,
+      "source": "Forever",
+      "rarity": 2
+    },
+    "Oblivion's Touch": {
+      "icon": "inv_wand_12",
+      "id": 18761,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Wand of Arcane Potency": {
+      "icon": "inv_wand_02",
+      "id": 18338,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Deathmist Mask": {
+      "icon": "inv_helmet_29",
+      "id": 22074,
       "source": "Forever",
       "rarity": 4
     },
-    "Onyxia Tooth Pendant": {
-      "icon": "inv_jewelry_necklace_09",
-      "id": 18404,
+    "Amulet of the Dawn": {
+      "icon": "inv_jewelry_amulet_04",
+      "id": 22657,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Jeweled Amulet of Cainwyn": {
+      "icon": "inv_jewelry_amulet_01",
+      "id": 1443,
       "source": "Forever",
       "rarity": 4
     },
@@ -831,59 +1071,149 @@
       "source": "Forever",
       "rarity": 4
     },
+    "Theramore Shoulderpads": {
+      "icon": "inv_shoulder_02",
+      "id": 271953,
+      "source": "Forever",
+      "rarity": 4
+    },
     "Sapphiron Drape": {
       "icon": "inv_misc_cape_16",
       "id": 17078,
       "source": "Classic Era",
       "rarity": 4
     },
-    "Manaflare Robes": {
-      "icon": "inv_chest_cloth_raidmagehyjalc60_d_01",
-      "id": 280450,
+    "Rockfury Bracers": {
+      "icon": "inv_bracer_12",
+      "id": 21186,
       "source": "Forever",
       "rarity": 4
     },
-    "Dryad's Wrist Bindings": {
-      "icon": "inv_bracer_13",
-      "id": 19595,
+    "Premier Knight-Captain's Silk Bracers": {
+      "icon": "inv_bracer_09",
+      "id": 272747,
       "source": "Forever",
       "rarity": 4
     },
-    "Manaflare Gloves": {
-      "icon": "inv_glove_cloth_raidmagehyjalc60_d_01",
-      "id": 273905,
+    "Sorcerer's Gloves": {
+      "icon": "inv_gauntlets_17",
+      "id": 22066,
       "source": "Forever",
       "rarity": 4
     },
-    "Manaflare Pants": {
-      "icon": "inv_pant_cloth_raidmagehyjalc60_d_01",
-      "id": 273904,
+    "Deathmist Wraps": {
+      "icon": "inv_gauntlets_32",
+      "id": 22077,
       "source": "Forever",
       "rarity": 4
     },
-    "Manaflare Boots": {
-      "icon": "inv_boot_cloth_raidmagehyjalc60_d_01",
-      "id": 273907,
+    "Theramore Handwraps": {
+      "icon": "inv_gauntlets_22",
+      "id": 271945,
       "source": "Forever",
       "rarity": 4
     },
-    "Frozen Heart of the Mountain": {
-      "icon": "inv_misc_gem_sapphire_01",
-      "id": 249469,
+    "Clutch of Andros": {
+      "icon": "inv_belt_12",
+      "id": 13956,
       "source": "Forever",
       "rarity": 3
     },
-    "Master Dragonslayer's Orb": {
-      "icon": "inv_misc_orb_03",
-      "id": 19366,
+    "Sentinel's Silk Leggings": {
+      "icon": "inv_pants_cloth_05",
+      "id": 22752,
       "source": "Forever",
       "rarity": 4
     },
-    "Felflick's Fire Flicker": {
-      "icon": "inv_wand_11",
-      "id": 275837,
+    "Premier Marshal's Silk Leggings": {
+      "icon": "inv_pants_08",
+      "id": 272751,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Sorcerer's Sandals": {
+      "icon": "inv_boots_02",
+      "id": 226931,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Dragonrider Boots": {
+      "icon": "inv_boots_05",
+      "id": 18102,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Ring of Demonic Guile": {
+      "icon": "inv_jewelry_ring_31",
+      "id": 18314,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Dragonslayer's Signet": {
+      "icon": "inv_jewelry_ring_27",
+      "id": 18403,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Elemental Focus Band": {
+      "icon": "inv_jewelry_ring_23",
+      "id": 20682,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Talisman of Ascendance": {
+      "icon": "inv_misc_gem_pearl_04",
+      "id": 22678,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Chained Essence of Eranikus": {
+      "icon": "inv_stone_03",
+      "id": 10455,
       "source": "Forever",
       "rarity": 2
+    },
+    "Sageclaw": {
+      "icon": "inv_sword_13",
+      "id": 20070,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Witchblade": {
+      "icon": "inv_weapon_shortblade_25",
+      "id": 13964,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Clever Expeditionary's Spellblade": {
+      "icon": "inv_weapon_shortblade_18",
+      "id": 271928,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Grove Subjugator's Blade": {
+      "icon": "inv_weapon_shortblade_25",
+      "id": 287034,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Ancient Cornerstone Grimoire": {
+      "icon": "inv_misc_book_07",
+      "id": 17067,
+      "source": "Classic Era",
+      "rarity": 4
+    },
+    "Book of the Dead": {
+      "icon": "inv_misc_book_06",
+      "id": 13353,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Brilliant Wand": {
+      "icon": "inv_wand_07",
+      "id": 249385,
+      "source": "Forever",
+      "rarity": 3
     },
     "Premier Field Marshal's Plate Helm": {
       "icon": "inv_helmet_05",
@@ -915,15 +1245,15 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Premier Plate Pauldrons": {
-      "icon": "inv_shoulder_20",
-      "id": 272741,
-      "source": "Forever",
-      "rarity": 3
-    },
     "Premier Sergeant's Cloak": {
       "icon": "inv_misc_cape_07",
       "id": 272578,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Cape of the Black Baron": {
+      "icon": "inv_misc_cape_20",
+      "id": 13340,
       "source": "Forever",
       "rarity": 3
     },
@@ -951,12 +1281,6 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Berserker Bracers": {
-      "icon": "inv_bracer_06",
-      "id": 19578,
-      "source": "Forever",
-      "rarity": 4
-    },
     "Premier Lieutenant Commander's Plate Gauntlets": {
       "icon": "inv_gauntlets_29",
       "id": 272793,
@@ -981,6 +1305,12 @@
       "source": "Forever",
       "rarity": 3
     },
+    "Brigam Girdle": {
+      "icon": "inv_belt_33",
+      "id": 13142,
+      "source": "Forever",
+      "rarity": 3
+    },
     "Premier Marshal's Plate Legguards": {
       "icon": "inv_pants_04",
       "id": 272788,
@@ -993,23 +1323,11 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Sentinel's Plate Legguards": {
-      "icon": "inv_pants_plate_20",
-      "id": 22672,
-      "source": "Forever",
-      "rarity": 4
-    },
     "Premier Knight-Champion's Plate Boots": {
       "icon": "inv_boots_plate_09",
       "id": 272792,
       "source": "Forever",
       "rarity": 4
-    },
-    "Premier Plate Boots": {
-      "icon": "inv_boots_plate_09",
-      "id": 272716,
-      "source": "Forever",
-      "rarity": 3
     },
     "Band of the Ogre King": {
       "icon": "inv_jewelry_ring_32",
@@ -1065,9 +1383,15 @@
       "source": "Forever",
       "rarity": 4
     },
-    "Runeblade of Baron Rivendare": {
-      "icon": "inv_sword_17",
-      "id": 13505,
+    "The Immovable Object": {
+      "icon": "spell_frost_chillingarmor",
+      "id": 19321,
+      "source": "Forever",
+      "rarity": 4
+    },
+    "Skullflame Shield": {
+      "icon": "inv_shield_01",
+      "id": 1168,
       "source": "Forever",
       "rarity": 4
     },
@@ -1077,9 +1401,15 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Skullflame Shield": {
-      "icon": "inv_shield_01",
-      "id": 1168,
+    "Bloodfur Bulwark": {
+      "icon": "inv_shield_13",
+      "id": 280063,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Grand Marshal's Aegis": {
+      "icon": "inv_shield_05",
+      "id": 18825,
       "source": "Forever",
       "rarity": 4
     },
@@ -1088,6 +1418,12 @@
       "id": 272841,
       "source": "Forever",
       "rarity": 4
+    },
+    "Blackcrow": {
+      "icon": "inv_weapon_crossbow_04",
+      "id": 12651,
+      "source": "Forever",
+      "rarity": 3
     },
     "Premier Field Marshal's Silk Coronet": {
       "icon": "inv_helmet_24",
@@ -1143,23 +1479,11 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Premier Knight-Captain's Silk Bracers": {
-      "icon": "inv_bracer_09",
-      "id": 272747,
-      "source": "Forever",
-      "rarity": 4
-    },
     "Premier Silk Cuffs": {
       "icon": "inv_bracer_09",
       "id": 272702,
       "source": "Forever",
       "rarity": 3
-    },
-    "Rockfury Bracers": {
-      "icon": "inv_bracer_12",
-      "id": 21186,
-      "source": "Forever",
-      "rarity": 4
     },
     "Premier Lieutenant Commander's Silk Gloves": {
       "icon": "inv_gauntlets_14",
@@ -1185,12 +1509,6 @@
       "source": "Forever",
       "rarity": 3
     },
-    "Premier Marshal's Silk Leggings": {
-      "icon": "inv_pants_08",
-      "id": 272751,
-      "source": "Forever",
-      "rarity": 4
-    },
     "Premier Silk Leggings": {
       "icon": "inv_pants_08",
       "id": 272723,
@@ -1215,9 +1533,21 @@
       "source": "Forever",
       "rarity": 3
     },
+    "Don Mauricio's Band of Domination": {
+      "icon": "inv_jewelry_ring_16",
+      "id": 22433,
+      "source": "Forever",
+      "rarity": 3
+    },
     "Blood of the Martyr": {
       "icon": "inv_jewelry_ring_25",
       "id": 17045,
+      "source": "Forever",
+      "rarity": 3
+    },
+    "Emerald Flame Ring": {
+      "icon": "inv_jewelry_ring_11",
+      "id": 18395,
       "source": "Forever",
       "rarity": 3
     },
@@ -1227,17 +1557,17 @@
       "source": "Forever",
       "rarity": 4
     },
+    "Ironbark Staff": {
+      "icon": "inv_wand_04",
+      "id": 20069,
+      "source": "Forever",
+      "rarity": 4
+    },
     "Premier Grand Marshal's Mageblade": {
       "icon": "inv_weapon_shortblade_26",
       "id": 272856,
       "source": "Forever",
       "rarity": 4
-    },
-    "Witchblade": {
-      "icon": "inv_weapon_shortblade_25",
-      "id": 13964,
-      "source": "Forever",
-      "rarity": 3
     },
     "Premier Grand Marshal's Tome of Power": {
       "icon": "inv_misc_book_12",
@@ -1250,81 +1580,56 @@
       "id": 19108,
       "source": "Forever",
       "rarity": 3
-    },
-    "Teebu's Blazing Longsword": {
-      "icon": "inv_sword_22",
-      "id": 1728,
-      "source": "Wowhead Forever item 1728",
-      "rarity": 4
     }
   },
   "unresolved": [
-    "Thaloruun, Crown of the Wild King",
-    "Mask of Festering Madness",
-    "Gorget of Remorse",
+    "Hermit's Pauldron",
+    "Moon Guard Warhelm",
+    "Seed of Unreason",
     "Riptide Pendant",
-    "Skywarden Pendant",
     "Thundercrest Pauldrons",
     "Twin Fang Mantle",
     "Cloak of the Unerring",
     "Omenfur Pelt",
-    "Scarletfang Vest",
-    "Dynastic Breastplate",
-    "Bracers of Royal Authority",
+    "Drape of the Black Thorn",
+    "Vest of the Lightless Sky",
     "Bearclaw Bracers",
-    "Kindred Bands",
-    "Longwatch Handguards",
-    "Godhunter Grips",
+    "Grips of Fading Life",
     "Starbreaker Gauntlets",
-    "Moonsplitter Cord",
-    "Shattering Star Girdle",
+    "Gemcutter's Grips",
+    "Longwatch Handguards",
     "Warbelt of the Wildlord",
-    "Leggings of the White Summit",
-    "Undertow Legplates",
-    "Stillwater Striders",
-    "Grovewalker Treads",
+    "Shattering Star Girdle",
     "Pulsewalker Boots",
+    "Rootbreaker Boots",
+    "Grovewalker Treads",
+    "Foreststalker Treads",
     "Loop of Lingering Echoes",
-    "Gloomrunner's Ring",
     "Ring of Last Light",
-    "Deepscar Knucklebreaker",
+    "Gloomrunner's Ring",
+    "Rumination",
     "Dreadmire Hatchet",
-    "Beastbreaker",
     "Sacred Glade Talwar",
-    "Stormwraith's Talon",
+    "Deepscar Knucklebreaker",
     "Crystalstring Hornbow",
     "Wraithfang Knives",
     "Dragonslayer's Javelin",
-    "Tempestwing Circlet",
+    "Jereman's Bauble",
     "Crown of the Hollow Queen",
-    "Hood of Twisted Renewal",
-    "Shockseed Amulet",
-    "Spritewing Mantle",
-    "Shoulders of the First Priestess",
+    "Tempestwing Circlet",
     "Astral Veil",
-    "Decayer's Drape",
-    "Robe of Withered Boughs",
+    "Shroud of Vitality",
     "Vest of Unshackled Beasts",
     "Moonwake Bands",
-    "Black Court Bindings",
-    "Mirewoven Mitts",
-    "Last Seer's Handwraps",
-    "Webwoven Sash",
-    "Stagspeaker Sash",
+    "Belt of Restorative Gales",
     "Wildweave Pants",
-    "Moonscribe Trousers",
-    "Dreadspun Legwraps",
-    "Footwraps of Serenity",
-    "Footwraps of the Fallen Watch",
-    "Shriekstep Slippers",
-    "Band of the Bound Wyrm",
-    "Votive Ring",
-    "Astraea's Promise",
+    "Blackthorne Boots",
+    "Warden's Signet of Brilliance",
     "Prism of Duality",
-    "Soulrip Staff",
-    "Key to the Kingdom",
+    "Eventide Blade",
     "Wand of Forgotten Wails",
-    "Sorrow's Reflection",
-    "Worldspine Maul"
+    "Worldspine Maul",
+    "Band of the Bound Wyrm",
+    "Soulrip Staff"
   ]
 }
