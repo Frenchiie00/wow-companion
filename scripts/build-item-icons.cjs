@@ -38,12 +38,13 @@ async function main(){
       const entry=rows.find(x=>x[0]===name);
       if(!entry)continue;
       const expected=({2:'g',3:'r',4:'e',5:'l'})[found.rarity];
-      if(expected && expected!==entry[1])rarityDisagreements.push({name,mode,slot,current:entry[1],sourceRarity:expected,source:found.source});
+      if(expected && entry[1]!=='x' && expected!==entry[1])rarityDisagreements.push({name,mode,slot,current:entry[1],sourceRarity:expected,source:found.source});
     }
   }
   const manifest={version:1,source:'WoW Classic Item Caches, Forever first, exact-name matching',generatedAt:new Date().toISOString(),stats:{uniqueItems:names.length,matchedForever,matchedClassic,unresolved:missing.length},icons,unresolved:missing};
   fs.writeFileSync(path.join(ROOT,'item-icons.json'),JSON.stringify(manifest,null,2)+'\n');
-  const report={...manifest.stats,unresolved:missing,rarityDisagreements};
+  const unknownRarity=Object.values(gear).flatMap(slots=>Object.values(slots).flatMap(rows=>rows)).filter(row=>row[1]==='x').length;
+  const report={...manifest.stats,gearOccurrences:Object.values(gear).flatMap(slots=>Object.values(slots).flatMap(rows=>rows)).length,unknownRarity,unresolved:missing,rarityDisagreements};
   fs.writeFileSync(path.join(ROOT,'icon-audit.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
   if(!icons['Fury Visor'])throw Error('Fury Visor icon missing in source');
