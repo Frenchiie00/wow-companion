@@ -11,7 +11,7 @@ async function source(file){
 }
 async function main(){
   const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-  const block=html.match(/<script id="gear-data" type="application\\/json">([\\s\\S]*?)<\\/script>/);
+  const block=html.match(/<script id="gear-data" type="application\/json">([\s\S]*?)<\/script>/);
   if(!block)throw Error('gear-data not found');
   const gear=JSON.parse(block[1]);
   const names=[...new Set(Object.values(gear).flatMap(slots=>Object.values(slots).flatMap(rows=>rows.map(x=>x[0]))))];
@@ -22,7 +22,7 @@ async function main(){
     for(const row of rows){
       if(!row.name||!row.iconName||!/^[-a-z0-9_]+$/i.test(row.iconName))continue;
       const n=normalize(row.name);
-      if(!byName.has(n))byName.set(n,{icon:row.iconName.toLowerCase(),id:row.itemId,source,rarity:Number(row.tooltipHtml?.match(/<b\\s+class=["']q([0-9])["']/i)?.[1]??-1)});
+      if(!byName.has(n))byName.set(n,{icon:row.iconName.toLowerCase(),id:row.itemId,source,rarity:Number(row.tooltipHtml?.match(/<b\s+class=["']q([0-9])["']/i)?.[1]??-1)});
     }
   };
   insert(forever,'Forever');
@@ -42,9 +42,9 @@ async function main(){
     }
   }
   const manifest={version:1,source:'WoW Classic Item Caches, Forever first, exact-name matching',generatedAt:new Date().toISOString(),stats:{uniqueItems:names.length,matchedForever,matchedClassic,unresolved:missing.length},icons,unresolved:missing};
-  fs.writeFileSync(path.join(ROOT,'item-icons.json'),JSON.stringify(manifest,null,2)+'\\n');
+  fs.writeFileSync(path.join(ROOT,'item-icons.json'),JSON.stringify(manifest,null,2)+'\n');
   const report={...manifest.stats,unresolved:missing,rarityDisagreements};
-  fs.writeFileSync(path.join(ROOT,'icon-audit.json'),JSON.stringify(report,null,2)+'\\n');
+  fs.writeFileSync(path.join(ROOT,'icon-audit.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));
   if(!icons['Fury Visor'])throw Error('Fury Visor icon missing in source');
   if(names.length!==Object.keys(icons).length+missing.length)throw Error('Inventory count mismatch');
