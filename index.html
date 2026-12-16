@@ -97,148 +97,69 @@ function guideHeading(name,icon){return append(el('h2',undefined,'guide-title'),
 /* Rotation priorities: WoW Forever level 60, current source review Dec 16 2026.
    A priority is not a macro: start at the top each time an ability is available. */
 const rotations={
-  "warrior/pve":{
-    single:{title:"Single target",subtitle:"Fury: one boss or dangerous enemy",steps:[
-      ["Battle Shout","Maintain the attack-power buff; assign Sunder Armor to yourself only if your group needs it."],
-      ["Reckless Swings","Use when you need Rage, can keep swinging and have health to spare; avoid unsafe low-health use."],
-      ["Whirlwind","Use on cooldown, preserving Rage for it even against one target."],
-      ["Bloodthirst","Use on cooldown without delaying Whirlwind."],
-      ["Execute","At 20% target health or lower; do not automatically sacrifice the next Whirlwind. Bloodthirst may beat Execute at high attack power."],
-      ["Overpower","After a dodge, stance-swap only when available and Rage is low enough that swapping is worthwhile."],
-      ["Heroic Strike","Queue only with surplus Rage, commonly above about 65, leaving enough for core cooldowns."]
-    ],tip:"Priority is conditional, not a seven-button sequence. Stay primarily in Berserker Stance. Whirlwind versus Bloodthirst and Execute changes with gear and Rage."},
-    aoe:{title:"AoE and cleave",subtitle:"Fury: two or more targets",steps:[
-      ["Battle Shout","Maintain buff before the pull; let the tank establish threat."],
-      ["Whirlwind","Press on cooldown when targets are in range. Its extra-target hits make it central to cleave."],
-      ["Bloodthirst","Strike the priority target between Whirlwinds."],
-      ["Cleave","Queue on multi-target pulls with excess Rage, typically above about 60; avoid starving Whirlwind."],
-      ["Execute","Finish a priority target below 20% health without ignoring a valuable multi-target Whirlwind."],
-      ["Death Wish","Use for a sustained cleave/burn window if the increased damage taken is safe."]
-    ],tip:"Against one enemy, use the single-target priority. Against several, do not Cleave so aggressively that higher-impact abilities are delayed."},
-    dungeon:{title:"Dungeon rotation",subtitle:"Short packs, fast target switches and threat control",steps:[
-      ["Battle Shout","Refresh between pulls; select the tank's focus target."],
-      ["Pummel","Interrupt a dangerous cast whenever assigned. Control takes precedence over the damage rotation."],
-      ["Whirlwind","Use on grouped packs after initial tank threat is secure."],
-      ["Bloodthirst","Use on the focus target; pool enough Rage for the next Whirlwind."],
-      ["Cleave","Spend spare Rage on large packs; use Heroic Strike instead on isolated mobs."],
-      ["Reckless Swings","Replenish Rage during a safe, sustained engagement rather than a pack about to die."]
-    ],tip:"Open lightly if your tank is undergeared. Save Death Wish for dangerous packs or bosses rather than wasting it on brief trash pulls."},
-    raid:{title:"Raid boss rotation",subtitle:"Long single-target uptime, assigned debuffs and burn phases",steps:[
-      ["Battle Shout","Have the buff ready and coordinate who maintains Sunder Armor."],
-      ["Bloodrage","Generate Rage when needed before engaging or between core attacks; mind the health cost."],
-      ["Whirlwind","Use on cooldown and preserve Rage for it."],
-      ["Bloodthirst","Use on cooldown; evaluate Execute-phase priority based on your Attack Power."],
-      ["Execute","Use below 20% while watching the next Whirlwind timer and remaining Rage."],
-      ["Death Wish","Align with a safe boss burn, trinkets and Recklessness where appropriate."],
-      ["Heroic Strike","Use only as an excess-Rage dump rather than starving Bloodthirst and Whirlwind."]
-    ],tip:"This is a raid DPS priority, not a proven mathematical optimum for every weapon set. Re-test when your gear, talents or the Forever patch changes."}
-  },
-  "mage/pve":{
-    single:{title:"Single target",subtitle:"Arcane / Fire: proc-driven spell priority",steps:[
-      ["Pyroblast","Cast immediately at 3 Heating Up stacks to avoid wasting further procs."],
-      ["Fire Blast","Use on cooldown while building Heating Up, unless you are already at 3 stacks."],
-      ["Arcane Missiles","Cast when Missile Barrage procs."],
-      ["Arcane Blast","Use as main filler and build or refresh its stacking buff up to 4 stacks."],
-      ["Arcane Wrath","Use when available in your filler windows, while higher-priority procs and stack upkeep are handled."],
-      ["Fireball R1","Optional conservation filler only in exceptionally long or mana-limited fights."]
-    ],tip:"Reassess from the first step after every cast. Priorities vary slightly between published guides: Arcane Wrath timing can be adjusted for mana and remaining Arcane Blast stacks."},
-    aoe:{title:"AoE",subtitle:"Arcane / Fire: grouped packs",steps:[
-      ["Flamestrike","Pre-cast when the tank has grouped mobs and threat is secure; maintain its area damage on sustained packs."],
-      ["Arcane Explosion","Primary repeatable AoE damage when you can safely enter melee range."],
-      ["Blizzard","Safer ranged option when standing near the pack would be dangerous."],
-      ["Presence of Mind","Can enable a fast Flamestrike refresh on a long AoE pull if talented and available."],
-      ["Blink","Reposition out of danger, not blindly into a pack for higher damage."]
-    ],tip:"The highest theoretical Arcane Explosion damage is useless if you die. Choose Blizzard when the pack is unsafe to approach."},
-    dungeon:{title:"Dungeon rotation",subtitle:"Mixed-size pulls, crowd control and mana efficiency",steps:[
-      ["Polymorph","Crowd-control the marked enemy if the group needs it before starting damage."],
-      ["Fire Blast","On single enemies, generate Heating Up and follow the single-target priorities."],
-      ["Pyroblast","Use at 3 Heating Up stacks on a dangerous single target."],
-      ["Flamestrike","Lead multi-target damage after the tank groups the enemies."],
-      ["Arcane Explosion","Repeat for safe grouped AoE; use Blizzard at range if melee proximity is risky."],
-      ["Evocation","Reserve for serious mana shortages; drink between pulls when there is time."]
-    ],tip:"Choose single-target versus AoE by pull size and danger. Avoid breaking Polymorph or pulling fresh enemies with wide AoE."},
-    raid:{title:"Raid boss rotation",subtitle:"Arcane / Fire: burst timing and mana management",steps:[
-      ["Pyroblast","Consider a long pre-cast when allowed by the pull timer; then use whenever Heating Up reaches 3 stacks."],
-      ["Fire Blast","Generate Heating Up on cooldown until you have 3 stacks."],
-      ["Arcane Missiles","Spend Missile Barrage procs promptly."],
-      ["Arcane Blast","Build and maintain up to 4 stacks; refresh before its buff expires."],
-      ["Arcane Wrath","Use during remaining priority windows, especially when beneficial for mana."],
-      ["Arcane Power","Activate in a strong proc window, ideally with Arcane Blast stacks and a useful Missile Barrage or Pyroblast setup."],
-      ["Evocation","Use only when mana is low or during a safe downtime window; first consider potions and conjured mana gems."]
-    ],tip:"Do not waste entire cooldown uses waiting for perfect procs. Mana potion, mana gem and Evocation planning are crucial on long raid encounters."}
-  },
-  "warrior/pvp":{
-    single:{title:"Single target kill",subtitle:"Arms PvP: control and Mortal Strike pressure",steps:[
-      ["Charge","Close distance while safe, then keep Hamstring applied."],
-      ["Hamstring","Prevent the target escaping melee range."],
-      ["Mortal Strike","Maintain healing reduction during the kill window."],
-      ["Overpower","React when it becomes available; valuable into dodge."],
-      ["Spearing Strike","Use for pressure or utility, especially on mounted targets."],
-      ["Execute","Finish targets when the ability becomes available."]
-    ],tip:"PvP is reaction-based. Pummel, Disarm and defensive stance changes can interrupt this damage sequence."},
-    aoe:{title:"Multiple enemies",subtitle:"Arms PvP: cleave and control",steps:[
-      ["Sweeping Strikes","Use when two priority targets can be hit; plan its limited charges."],
-      ["Mortal Strike","Spend Sweeping Strikes charges on high-value attacks where possible."],
-      ["Cleave","Only with spare Rage and two reachable targets."],
-      ["Hamstring","Keep mobile enemies from escaping or reaching teammates."],
-      ["Intimidating Shout","Use for coordinated peel rather than treating it as a damage button."]
-    ],tip:"Positioning, control and kill targets matter more than maximizing raw AoE numbers."},
-    dungeon:{title:"Battleground skirmish",subtitle:"Arms PvP: small fights and objectives",steps:[
-      ["Charge","Engage an exposed target, not the nearest player automatically."],
-      ["Hamstring","Slow flag carriers or key opponents."],
-      ["Mortal Strike","Apply healing reduction to the team's kill target."],
-      ["Pummel","Stop critical heals or crowd control."],
-      ["Execute","Secure the kill when ready."]
-    ],tip:"Peel for teammates and defend objectives when those actions matter more than personal DPS."},
-    raid:{title:"Coordinated team fight",subtitle:"Arms PvP: group pressure",steps:[
-      ["Sweeping Strikes","Time your cleave with clustered targets."],
-      ["Mortal Strike","Keep healing reduction on the called target."],
-      ["Spearing Strike","Use control and dismount utility strategically."],
-      ["Disarm","Neutralize a threatening melee player when appropriate."],
-      ["Intimidating Shout","Peel or set up a kill, respecting crowd-control overlap."]
-    ],tip:"There is no universal fixed PvP damage rotation. These are conditional pressure and utility priorities."}
-  },
-  "mage/pvp":{
-    single:{title:"Single target pressure",subtitle:"Frost PvP: freezes and Shatter windows",steps:[
-      ["Ice Barrier","Maintain protection before trading damage."],
-      ["Frostbolt","Control distance and build Fingers of Frost opportunities."],
-      ["Frost Nova","Freeze an enemy when it enables safe damage or escape."],
-      ["Ice Lance","Use on frozen targets or Fingers of Frost opportunities for Shatter damage."],
-      ["Counterspell","Interrupt a high-value cast; save it when a heal is expected."],
-      ["Blink","Escape stuns, roots or dangerous melee contact."]
-    ],tip:"Frost PvP focuses on control. Do not break crowd control thoughtlessly for a little more damage."},
-    aoe:{title:"Multiple enemies",subtitle:"Frost PvP: slows and control",steps:[
-      ["Blizzard","Control a cluster from range when safe to channel."],
-      ["Cone of Cold","Slow nearby targets when they close the distance."],
-      ["Frost Nova","Root several targets for escape or Shatter setup."],
-      ["Ice Lance","Burst a frozen priority target."],
-      ["Ice Block","Defend against a coordinated enemy burst."]
-    ],tip:"AoE control often matters more than damage in group PvP."},
-    dungeon:{title:"Battleground skirmish",subtitle:"Frost PvP: flag and node control",steps:[
-      ["Ice Barrier","Start engagements protected."],
-      ["Frostbolt","Slow the flag carrier or focused enemy."],
-      ["Polymorph","Remove a secondary enemy from the fight."],
-      ["Counterspell","Stop enemy healing or key casts."],
-      ["Ice Lance","Punish freeze windows."]
-    ],tip:"Objectives and crowd control come first; avoid damaging a target your team is deliberately controlling."},
-    raid:{title:"Coordinated team fight",subtitle:"Frost PvP: peel and burst windows",steps:[
-      ["Polymorph","Control an off-target without breaking your team's focus."],
-      ["Frost Nova","Create safe burst and peel windows."],
-      ["Frostbolt","Apply focused pressure and slow effects."],
-      ["Ice Lance","Spend frozen or Fingers of Frost damage opportunities."],
-      ["Cold Snap","Reset a critical defensive cooldown when necessary."]
-    ],tip:"Align your control with teammates. These are battle priorities, not a deterministic scripted rotation."}
-  }
+ "warrior/pve":{
+  single:{title:"Single Target",subtitle:"Fury Warrior · boss and single-enemy DPS priority",steps:[
+   ["Execute","When the target is below 20% HP; its value depends on Rage and the next core cooldown."],
+   ["Whirlwind","Use on cooldown. Keep enough Rage available for it."],
+   ["Bloodthirst","Use on cooldown between Whirlwind casts."],
+   ["Overpower","Only when available after a dodge and a stance switch will not cost more damage or Rage than it gains."],
+   ["Heroic Strike","Queue only with surplus Rage, roughly above 65, without delaying Whirlwind or Bloodthirst."]
+  ],tip:"Keep Battle Shout active and apply Sunder Armor if assigned, but they are maintenance buffs/debuffs, not rotation steps. Align Death Wish with a valuable burn window."},
+  aoe:{title:"AoE / Cleave",subtitle:"Fury Warrior · 2+ enemies",steps:[
+   ["Whirlwind","Main cleave attack. Hit as many targets as possible on cooldown."],
+   ["Execute","Use on a priority enemy under 20% HP when it does not cost an important Whirlwind."],
+   ["Bloodthirst","Use on the focus target between Whirlwinds."],
+   ["Cleave","Queue with spare Rage, generally above about 60, on multiple targets. Do not starve Whirlwind or Bloodthirst."]
+  ],tip:"No Battle Shout, Death Wish or control abilities appear in the damage sequence. Maintain buffs and use cooldowns separately. Cleave is your Rage dump, not your first button."}
+ },
+ "mage/pve":{
+  single:{title:"Single Target",subtitle:"Arcane / Fire Mage · current Forever proc priority",steps:[
+   ["Pyroblast","Cast when Heating Up reaches 3 stacks."],
+   ["Fire Blast","Use on cooldown while building Heating Up stacks; avoid wasting a proc at 3 stacks."],
+   ["Arcane Missiles","Cast when Missile Barrage procs."],
+   ["Arcane Blast","Main filler. Build and maintain its buff up to 4 stacks when mana allows."],
+   ["Arcane Wrath","Use in available windows, preferably with Arcane Blast stacks for stronger damage."]
+  ],tip:"Restart at the top after each spell. Use Arcane Power during a strong damage window; use mana tools separately. Some current guides change Arcane Wrath's priority in long mana-limited fights."},
+  aoe:{title:"AoE / Cleave",subtitle:"Arcane / Fire Mage · grouped enemies",steps:[
+   ["Flamestrike","OPTIONAL pre-cast only before the pull or while enemies are grouped, if the cast will land and threat is safe. Skip on fast or risky pulls."],
+   ["Arcane Explosion","MAIN ROTATION: spam Arcane Explosion while 3+ enemies are close enough, you have mana, and the pack is safe to approach."]
+  ],tip:"That's the actual baseline Forever Arcane Mage AoE rotation. No Blink, Presence of Mind, or Blizzard in the damage priority. On only two enemies, compare the time-to-kill with single-target; there is no special multi-button Arcane cleave combo."}
+ },
+ "warrior/pvp":{
+  single:{title:"Single Target",subtitle:"Arms Warrior · PvP damage pressure",steps:[
+   ["Mortal Strike","Maintain healing reduction on your kill target."],
+   ["Execute","Use during a kill window when the target is low enough."],
+   ["Overpower","Use when available after the opponent dodges."],
+   ["Spearing Strike","Situational pressure when available; don't delay higher-impact damage."]
+  ],tip:"Use Hamstring, Charge, Pummel and defensive abilities when needed, but outside the damage-priority list."},
+  aoe:{title:"AoE / Cleave",subtitle:"Arms Warrior · PvP pressure on 2 targets",steps:[
+   ["Sweeping Strikes","Activate when two targets are in melee range so attacks can cleave."],
+   ["Mortal Strike","Keep healing reduction on the priority target while Sweeping Strikes is active."],
+   ["Cleave","Use with spare Rage when both targets can be hit."]
+  ],tip:"This is a PvP cleave priority; control and positioning still decide actual outcomes."}
+ },
+ "mage/pvp":{
+  single:{title:"Single Target",subtitle:"Frost Mage · PvP damage priority",steps:[
+   ["Frostbolt","Apply damage and slow while controlling distance."],
+   ["Ice Lance","Use during freeze or Fingers of Frost windows for Shatter damage."],
+   ["Cone of Cold","Use when the enemy is nearby and the cone will land."]
+  ],tip:"Frost Nova, Polymorph, Counterspell and Blink are important PvP controls, not entries in the damage rotation."},
+  aoe:{title:"AoE / Cleave",subtitle:"Frost Mage · PvP group damage",steps:[
+   ["Blizzard","Use against a clustered group when you can safely channel."],
+   ["Cone of Cold","Use when several enemies enter your cone and staying close is safe."],
+   ["Ice Lance","Finish or pressure a frozen priority target between group attacks."]
+  ],tip:"This is situational PvP damage, not a deterministic raid-style rotation."}
+ }
 };
 function renderRotations(){
  const root=$('content'),key=cls+'/'+(mode==='pvp'?'pvp':'pve'),set=rotations[key];
  if(!set){root.append(el('p','Rotation data unavailable.','note'));return}
  const header=el('div',undefined,'rotation-head');
  header.append(el('h2',mode==='pvp'?'PvP priorities':'Level 60 PvE rotations'),
- el('p',mode==='pvp'?'Arms Warrior and Frost Mage use situational control priorities.':'Fury Warrior and Arcane Mage use conditional priority systems. After each cast, start from the top and check what is available.','muted'));
+ el('p',mode==='pvp'?'Damage priorities only; situational PvP control is explained separately.':'Damage priorities only. Check the condition for each attack and restart at the top after every cast.','muted'));
  root.append(header);
  const selector=el('div',undefined,'rotation-tabs');
- const choices=mode==='pvp'?[['single','Kill target'],['aoe','Multi-target'],['dungeon','Battleground'],['raid','Team fight']]:[['single','Single target'],['aoe','AoE / cleave'],['dungeon','Dungeon'],['raid','Raid boss']];
+ const choices=[['single','Single Target'],['aoe','AoE / Cleave']];
  for(const [id,label] of choices){const b=el('button',label,rotationView===id?'active':'');b.type='button';b.setAttribute('aria-pressed',String(rotationView===id));b.onclick=()=>{rotationView=id;render()};selector.append(b)}
  root.append(selector);
  const current=set[rotationView]||set.single;
