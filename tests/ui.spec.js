@@ -66,6 +66,7 @@ test('rotation priorities and exact Fury Visor icon load',async({page})=>{
      await page.locator('#modes button').nth(mode).click();
      await page.locator('#sections button').nth(2).click();
      expect(await page.locator('.rotation-tabs button').count()).toBe(2);
+     await expect(page.locator('#content')).toContainText('Gameplay rotation · ongoing priority');
      await expect(page.locator('.rotation-opener')).toHaveCount(1);
      const icons=await page.locator('.rotation-step img').evaluateAll(imgs=>imgs.map(i=>i.getAttribute('src')));
      expect(icons.every(src=>src && !src.includes('questionmark'))).toBeTruthy();
