@@ -49,9 +49,11 @@ assert(html.includes('WoW Forever custom items, stats, talents and drop sources 
 assert(html.includes('Art pending'),'Unknown icon must not be represented as verified');
 assert(html.includes('"rotation":"ability_dualwield"'),'Icon regression');
 const icons=JSON.parse(fs.readFileSync('item-icons.json','utf8'));
-const mapped=html.match(/const direct=(\\{[^\\n]*?\\});const lookup=/);
-assert(mapped,'Direct Forever item URL mapping missing');
-const direct=JSON.parse(mapped[1]);
+const directPrefix='const direct=';
+const directStart=html.indexOf(directPrefix)+directPrefix.length;
+const directEnd=html.indexOf(';const lookup=',directStart);
+assert(directStart>=directPrefix.length && directEnd>directStart,'Direct Forever item URL mapping missing');
+const direct=JSON.parse(html.slice(directStart,directEnd));
 const uniqueNames=[...new Set(all.map(row=>row[0]))];
 const missingDirect=uniqueNames.filter(name=>!direct[name]&&!icons.icons[name]?.id);
 assert(missingDirect.length===0,'Item lacks a direct Forever-specific page or known client ID: '+missingDirect.join(', '));
