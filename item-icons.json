@@ -1,10 +1,10 @@
 {
   "version": 1,
   "source": "WoW Classic Item Caches, Forever first, exact-name matching",
-  "generatedAt": "2026-12-16T19:04:44.195Z",
+  "generatedAt": "2026-12-16 (manual source correction)",
   "stats": {
-    "uniqueItems": 274,
-    "matchedForever": 204,
+    "uniqueItems": 275,
+    "matchedForever": 205,
     "matchedClassic": 3,
     "unresolved": 67
   },
@@ -1250,6 +1250,12 @@
       "id": 19108,
       "source": "Forever",
       "rarity": 3
+    },
+    "Teebu's Blazing Longsword": {
+      "icon": "inv_sword_22",
+      "id": 1728,
+      "source": "Wowhead Forever item 1728",
+      "rarity": 4
     }
   },
   "unresolved": [
