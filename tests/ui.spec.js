@@ -14,7 +14,7 @@ test('all class, mode and guide combinations fit the viewport',async({page})=>{
         for(const section of [0,1,2,3]){
           await page.locator('#sections button').nth(section).click();
           const issues=await page.evaluate(()=>{
-            const nodes=[document.documentElement,document.body,...document.querySelectorAll('main, .panel, .layout, .slots, .slots button, .item, .item details, .name, .keys, .key, .key span, .enchant-cell, .guideline, table, nav button')];
+            const nodes=[document.documentElement,document.body,...document.querySelectorAll('main, .panel, .layout, .slots, .slots button, .item, .item details, .name, .keys, .key, .key span, .enchant-cell, .guideline, table, nav button, .rotation-tabs, .rotation-step, .rotation-step-copy, .rotation-step-copy p')];
             return nodes.flatMap((e)=>{
               const rect=e.getBoundingClientRect(),scroll=e.scrollWidth,client=e.clientWidth;
               const out=rect.right>innerWidth+2||rect.left < -2||scroll>client+2;
