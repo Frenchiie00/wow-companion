@@ -224,7 +224,7 @@ function renderRotations(){
  el('p',mode==='pvp'?'Arms Warrior and Frost Mage use situational control priorities.':'Fury Warrior and Arcane Mage use conditional priority systems. After each cast, start from the top and check what is available.','muted'));
  root.append(header);
  const selector=el('div',undefined,'rotation-tabs');
- const choices=mode==='pvp'?[['single','Kill target'],['aoe','Multi-target'],['dungeon','Battleground'],['raid','Team fight']]:[['single','Single target'],['aoe','AoE / cleave'],['dungeon','Dungeon'],['raid','Raid']];
+ const choices=mode==='pvp'?[['single','Kill target'],['aoe','Multi-target'],['dungeon','Battleground'],['raid','Team fight']]:[['single','Single target'],['aoe','AoE / cleave'],['dungeon','Dungeon'],['raid','Raid boss']];
  for(const [id,label] of choices){const b=el('button',label,rotationView===id?'active':'');b.type='button';b.setAttribute('aria-pressed',String(rotationView===id));b.onclick=()=>{rotationView=id;render()};selector.append(b)}
  root.append(selector);
  const current=set[rotationView]||set.single;
