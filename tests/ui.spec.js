@@ -69,6 +69,7 @@ test('BiS item entries have Forever source, Mobalytics, and Classic-only referen
        await page.locator('.slots button').nth(i).click();
        const cards=page.locator('.item');
        expect(await cards.count()).toBe(5);
+       expect(await cards.locator('.item-name-row img').count()).toBe(5);
        for(const card of await cards.all()){
          await card.locator('summary').click();
          const links=await card.locator('.item-source-links a').evaluateAll(a=>a.map(x=>({text:x.textContent,url:x.href})));
