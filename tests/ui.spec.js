@@ -1,7 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const path = require('node:path');
-const { pathToFileURL } = require('node:url');
-const url = pathToFileURL(path.join(__dirname,'..','index.html')).href;
+const url = 'http://127.0.0.1:8765/';
 
 test('all class, mode and guide combinations fit the viewport',async({page})=>{
   const errors=[];
@@ -13,7 +11,7 @@ test('all class, mode and guide combinations fit the viewport',async({page})=>{
       await page.locator('#classes button').nth(cls).click();
       for(const mode of [0,1,2]){
         await page.locator('#modes button').nth(mode).click();
-        for(const section of [0,1,2]){
+        for(const section of [0,1,2,3]){
           await page.locator('#sections button').nth(section).click();
           const issues=await page.evaluate(()=>{
             const nodes=[document.documentElement,document.body,...document.querySelectorAll('main, .panel, .layout, .slots, .slots button, .item, .item details, .name, .keys, .key, .key span, .enchant-cell, .guideline, table, nav button')];
@@ -55,4 +53,35 @@ test('all slot views and checklist controls work',async({page})=>{
   await page.reload();
   expect(await page.locator('.item input[type=checkbox]').first().isChecked()).toBeTruthy();
   expect(errors).toEqual([]);
+});
+
+
+test('rotation priorities and exact Fury Visor icon load',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url);
+ await page.locator('#sections button').nth(2).click();
+ for(const cls of [0,1]){
+   await page.locator('#classes button').nth(cls).click();
+   for(const mode of [0,1,2]){
+     await page.locator('#modes button').nth(mode).click();
+     await page.locator('#sections button').nth(2).click();
+     expect(await page.locator('.rotation-tabs button').count()).toBe(4);
+     for(let i=0;i<4;i++){
+       await page.locator('.rotation-tabs button').nth(i).click();
+       expect(await page.locator('.rotation-step').count()).toBeGreaterThan(3);
+       const text=await page.locator('.rotation-step').first().innerText();
+       expect(text.length).toBeGreaterThan(25);
+     }
+   }
+ }
+ await page.locator('#classes button').first().click();
+ await page.locator('#modes button').first().click();
+ await page.locator('#sections button').first().click();
+ await page.locator('.slots button').filter({hasText:'Head'}).click();
+ await page.locator('.item-icon').first().waitFor();
+ await page.locator('input[aria-label="Search gear"]').fill('Fury Visor');
+ const fury=page.locator('.item').filter({hasText:'Fury Visor'});
+ await expect(fury.locator('.item-icon')).toHaveCount(1);
+ await expect(fury.locator('.item-icon')).toHaveAttribute('src',/inv_helmet_01/);
+ expect(errors).toEqual([]);
 });
