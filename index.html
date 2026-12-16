@@ -50,6 +50,15 @@ td,th,.enchant-cell,.guideline,.guide-title,.note{min-width:0;overflow-wrap:anyw
 .rotation-step-copy p{font-size:13px;color:var(--muted);line-height:1.4;margin:5px 0 0}
 .rotation-sources{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:12px}
 .rotation-sources a{overflow-wrap:anywhere}
+/* Sequential rotation layout: visibly numbered opener, then a priority loop. */
+.rotation-list{grid-template-columns:minmax(0,1fr);gap:8px}
+.rotation-step{grid-template-columns:30px 38px minmax(0,1fr);align-items:center;gap:12px;padding:14px 12px}
+.rotation-step::before{position:static;display:grid;place-items:center;background:#343b46;border:1px solid var(--line);border-radius:8px;min-height:30px;font-size:16px;font-weight:800;color:var(--accent)}
+.rotation-step-copy{padding-right:0}
+.rotation-opener{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.rotation-opener .rotation-step::before{background:#303b4b}
+.rotation-sequence-hint{font-size:13px;color:var(--muted);margin:7px 0 12px}
+@media(max-width:520px){.rotation-step{grid-template-columns:26px 36px minmax(0,1fr);gap:8px;padding:11px 9px}}
 @media(max-width:520px){.rotation-list{grid-template-columns:minmax(0,1fr)}.rotation-tabs button{flex-basis:calc(50% - 8px)}}
 
 /* Exact in-game item art, never substitute a generic slot picture. */
@@ -151,67 +160,85 @@ function guideHeading(name,icon){return append(el('h2',undefined,'guide-title'),
 const rotations={
  "warrior/pve":{
   single:{
-   title:"Single Target",subtitle:"Fury Warrior · actual PvE opener and sustained priority",
+   title:"Single Target",subtitle:"Fury Warrior · level 60 PvE · dual wield",
    opener:[
-    ["Bloodrage","Generate Rage before a safe pull if needed."],
-    ["Bloodthirst","Begin your main damage cycle as you establish uptime."],
-    ["Whirlwind","Use between Bloodthirst casts without starving either cooldown."]
+    ["Battle Shout","Before combat: maintain the attack-power buff."],
+    ["Bloodrage","Generate Rage if needed before the pull; only when safe."],
+    ["Charge","Use from Battle Stance on an eligible pull; skip if the tank needs to establish threat or charging is unsafe."],
+    ["Whirlwind","Enter Berserker Stance and use your primary attack once in melee range and you have Rage."],
+    ["Bloodthirst","Follow with Bloodthirst when available; keep attacking to generate Rage."]
    ],
    steps:[
-    ["Execute","Below 20% target health. Use aggressively, but assess Rage and upcoming core cooldowns."],
-    ["Overpower","If the proc is about to expire (under ~2 seconds), stance-dance when Rage loss is acceptable."],
-    ["Bloodthirst","Use on cooldown in your normal single-target cycle."],
-    ["Whirlwind","Use on cooldown, including on a single boss; do not neglect Rage for Bloodthirst."],
-    ["Overpower","Take remaining procs when the stance swap will not waste valuable Rage."],
-    ["Heroic Strike","Queue only with surplus Rage, commonly over 60–65, after reserving Rage for both cooldowns."]
+    ["Execute","At 20% target health or below, switch to the execute-phase priority. Pool only when it prevents a more valuable cast."],
+    ["Whirlwind","Above 20%: press when ready, including against one target. This comes before Bloodthirst in the current Ahlaundoh Mobalytics guide."],
+    ["Overpower","When a proc occurs, spend Rage down toward 25, switch briefly to Battle Stance, use Overpower and refresh Rend if worth it, then return to Berserker Stance."],
+    ["Bloodthirst","Use when available between Whirlwind casts."],
+    ["Reckless Swings","Use on cooldown when available from your talents."],
+    ["Berserker Rage","Use for Rage only when doing so does not delay the higher-priority abilities."],
+    ["Heroic Strike","Queue only to dump excess Rage (Mobalytics lists 60+); do not starve Whirlwind or Bloodthirst."]
    ],
-   tip:"Keep Battle Shout up, and maintain Sunder Armor only if assigned. Overpower needs Battle Stance; Whirlwind needs Berserker Stance. This is a conditional DPS priority, not six buttons pressed once in order.",
-   sources:[["Method · Fury rotation (Dec 14)","https://www.method.gg/wow-forever/class-guides/fury-warrior/rotation-and-playstyle"],["Icy Veins · Fury rotation","https://www.icy-veins.com/wow-forever/fury-warrior-melee-dps-pve-rotation-cooldowns-abilities"]]
+   cooldown:"Raid boss: build Sunder Armor to five stacks if your group assigns you that job. Time Death Wish about 30 seconds before the fight ends; Recklessness during its final 15 seconds; Mighty Rage Potion with about 20 seconds left on Death Wish. These are timed burst tools, not mandatory trash-pull steps.",
+   tip:"After the numbered opener, repeatedly check ongoing steps from #1. Not every ability fires each cycle: Execute needs a low-health target and Overpower needs a proc. Prioritize conserving Rage through stance swaps.",
+   sources:[["Mobalytics · Ahlaundoh Fury guide, updated Dec 9","https://mobalytics.gg/wow-forever/classes/fury-warrior-guide"],["Mobalytics · level 60 Fury leveling and dungeon sequence","https://mobalytics.gg/wow-forever/classes/fury-warrior-guide-1-60-talents-rotations-and-more-ludideo"]]
   },
   aoe:{
-   title:"AoE / Cleave",subtitle:"Fury Warrior · cleave packs and multiple targets",
+   title:"AoE / Cleave",subtitle:"Fury Warrior · clustered PvE targets",
    opener:[
-    ["Whirlwind","Let the tank gather enemies, then connect with multiple targets."]
+    ["Battle Shout","Refresh the buff before combat."],
+    ["Bloodrage","Generate Rage when safe; let the tank collect the pack before dealing damage."],
+    ["Whirlwind","Enter Berserker Stance, get several mobs within range and hit Whirlwind."],
+    ["Bloodthirst","Attack the priority target while Whirlwind is on cooldown."]
    ],
    steps:[
-    ["Whirlwind","Highest-priority sustained cleave attack on grouped enemies."],
-    ["Execute","Finish an important target under 20% when worthwhile."],
-    ["Bloodthirst","Keep using on the focus target between Whirlwinds."],
-    ["Overpower","Use a proc at low Rage if stance dancing is efficient."],
-    ["Cleave","Queue when multiple enemies can be hit and you have spare Rage, often above 60."]
+    ["Whirlwind","Repeat whenever available against grouped enemies."],
+    ["Overpower","When it procs, only swap to Battle Stance after spending Rage toward 25. Add Rend to a worthwhile long-lived target if absent."],
+    ["Bloodthirst","Use on the main target between Whirlwinds."],
+    ["Reckless Swings","Use when available."],
+    ["Berserker Rage","Generate Rage between higher-priority abilities as needed."],
+    ["Cleave","Queue for excess Rage with multiple targets in range. Mobalytics specifies 30+ Rage, but reserve enough for Whirlwind."]
    ],
-   tip:"Cleave replaces Heroic Strike as the multi-target Rage dump. Do not spend Rage on Cleave if it delays Whirlwind or Bloodthirst. Battle Shout and Sunder are maintenance duties, not the AoE opener.",
-   sources:[["Method · Fury rotation","https://www.method.gg/wow-forever/class-guides/fury-warrior/rotation-and-playstyle"],["Icy Veins · Fury rotation","https://www.icy-veins.com/wow-forever/fury-warrior-melee-dps-pve-rotation-cooldowns-abilities"]]
+   cooldown:"For a long, dangerous multi-target pull, align Death Wish, Recklessness and Mighty Rage Potion with the kill window. Do not spend a 30-minute cooldown on trivial trash. Only stack Sunder Armor on a priority enemy if the encounter warrants it.",
+   tip:"Repeat the numbered AoE sequence in priority order after your opener. Cleave is a Rage dump, not the first button. Do not add Thunder Clap or defensive control abilities to the core damage loop.",
+   sources:[["Mobalytics · Ahlaundoh Fury multi-target guide","https://mobalytics.gg/wow-forever/classes/fury-warrior-guide"],["Mobalytics · level 60 Fury AoE sequence","https://mobalytics.gg/wow-forever/classes/fury-warrior-guide-1-60-talents-rotations-and-more-ludideo"]]
   }
  },
  "mage/pve":{
   single:{
-   title:"Single Target",subtitle:"Arcane / Fire Mage 32/16/3 · Heating Up + Pyroblast priority",
+   title:"Single Target",subtitle:"Arcane / Fire Mage 32/16/3 · Heating Up + Pyroblast · level 60 PvE",
    opener:[
-    ["Pyroblast","Pre-cast only if a pull timer and encounter conditions allow it."],
-    ["Arcane Blast","Begin building the stacking Arcane Blast buff."]
+    ["Pyroblast","Precast on a pull timer if the boss can be hit and the tank is ready. Otherwise open with a normal ranged spell."],
+    ["Arcane Power","Use after your precast when talented and a burst window is appropriate."],
+    ["Fire Blast","Begin building Heating Up stacks; use when ready."],
+    ["Arcane Blast","Build toward full Arcane Blast stacks, interrupting the sequence if a higher-priority proc appears."]
    ],
    steps:[
-    ["Pyroblast","At 3 Heating Up stacks. If you can safely build to 4 Arcane Blast stacks before the Heating Up buff expires, strengthen this cast; otherwise avoid wasting the proc."],
-    ["Fire Blast","Use on cooldown when Heating Up has fewer than 3 stacks; builds the Pyroblast proc."],
-    ["Arcane Missiles","Use on a Missile Barrage proc; free/fast missiles matter more than a strict fixed spell sequence."],
-    ["Arcane Wrath","Use when ready, preferably with 4 Arcane Blast stacks; avoid wasting the timer or running out of mana."],
-    ["Arcane Blast","Filler and stack-builder. Maintain its buff while respecting mana and higher-priority procs."]
+    ["Pyroblast","At 3 Heating Up stacks, spend the proc promptly."],
+    ["Fire Blast","Press when ready if you still need Heating Up stacks."],
+    ["Arcane Missiles","Whenever Missile Barrage procs, use the accelerated, cheaper cast."],
+    ["Arcane Blast","Build to full stacks if you can sustain the Mana cost."],
+    ["Arcane Wrath","Cast when available and safe to finish the cast; Presence of Mind can make it instant if talented."],
+    ["Arcane Blast","Fill remaining globals with Arcane Blast. If Mana is tight, switch to a cheaper filler such as Frostbolt or Scorch."],
+    ["Mana Ruby","Use a suitable mana gem when low; use a mana potion or Evocation as a recovery option when necessary."]
    ],
-   tip:"This is the 32 Arcane / 16 Fire / 3 Frost Heating Up + Pyroblast build (Mobalytics Asuna_qt, 4 Dec). The alternative Deep Arcane 36/12/3 build from Mobalytics Progress (14 Dec) does NOT take Heating Up or Pyroblast: do not follow these Pyroblast steps if using that build. Method and Icy Veins differ slightly on Arcane Wrath vs Missile Barrage ordering; manage procs, Arcane Power and mana.",
-   sources:[["Mobalytics · Arcane/Fire 32/16/3 (Pyroblast)","https://mobalytics.gg/wow-forever/classes/arcane-mage-guide"],["Mobalytics · Deep Arcane 36/12/3 alternative","https://mobalytics.gg/wow-forever/classes/arcane-mage-guide-progress"],["Method · Arcane rotation","https://www.method.gg/wow-forever/class-guides/arcane-mage/rotation-and-playstyle"]]
+   cooldown:"Use Arcane Power and available racial burst effects early in a safe damage window. Presence of Mind is primarily a situational Arcane Wrath / movement tool, not part of the normal AoE spam rotation.",
+   tip:"After the opener, check each numbered step from #1 and repeat. The 32/16/3 Arcane/Fire build is required for Heating Up and Pyroblast. If you use Deep Arcane 36/12/3, omit Pyroblast and Heating Up steps; it is a different talent setup.",
+   sources:[["Mobalytics · Asuna_qt Arcane/Fire guide, updated Dec 4","https://mobalytics.gg/wow-forever/classes/arcane-mage-guide"],["Mobalytics · alternative Deep Arcane build","https://mobalytics.gg/wow-forever/classes/arcane-mage-guide-progress"]]
   },
   aoe:{
    title:"AoE / Cleave",subtitle:"Arcane / Fire Mage · grouped PvE enemies",
    opener:[
-    ["Flamestrike","Optional precast only if targets are gathered, the cast will land and you will not pull threat."]
+    ["Flamestrike","OPTIONAL: precast once if the pack is already grouped and the tank has threat. Skip it when it would pull enemies onto you."],
+    ["Arcane Power","If talented, activate it for a planned, safe burst window."],
+    ["Arcane Explosion","Move into safe range and start casting your repeatable AoE spell."]
    ],
    steps:[
-    ["Arcane Explosion","Main repeatable AoE attack. Cast repeatedly on packs you can safely stand near."],
-    ["Flamestrike","Optional refresh on sustained packs if its ground effect can tick and casting does not lose damage or pull threat."]
+    ["Arcane Explosion","Cast repeatedly against the grouped pack while you can safely remain in range. This is the main damage loop."],
+    ["Mana Ruby","When low on Mana, consume an appropriate mana gem; use a mana potion or Evocation if needed and safe."],
+    ["Arcane Explosion","Resume the AoE spam after recovering Mana; switch to single-target rotation when only one priority enemy remains."]
    ],
-   tip:"No fixed Blink or Presence of Mind button in the damage loop. They can help positioning or an instant Flamestrike, but the baseline is Arcane Explosion spam. Two-target cleave may favor your normal single-target sequence depending on health and positioning.",
-   sources:[["Method · Arcane AoE","https://www.method.gg/wow-forever/class-guides/arcane-mage/rotation-and-playstyle"],["Icy Veins · Arcane AoE","https://www.icy-veins.com/wow-forever/arcane-mage-ranged-dps-pve-rotation-cooldowns-abilities"]]
+   cooldown:"This is intentionally a short real rotation: optional Flamestrike precast → Arcane Power when appropriate → repeated Arcane Explosion. The current Mobalytics Arcane/Fire guide does not recommend Blizzard, Blink or Presence of Mind as mandatory AoE damage buttons.",
+   tip:"Do not pad the AoE rotation with unrelated spells. AoE packs die at different speeds: if only two enemies remain or range is unsafe, switch to efficient single-target damage instead of forcing Arcane Explosion.",
+   sources:[["Mobalytics · Asuna_qt Arcane AoE guide, updated Dec 4","https://mobalytics.gg/wow-forever/classes/arcane-mage-guide"],["Mobalytics · other Mage builds (do not mix rotations)","https://mobalytics.gg/wow-forever/mage-guides"]]
   }
  },
  "warrior/pvp":{
@@ -295,7 +322,7 @@ function renderRotations(){
  if(!set){root.append(el('p','No rotation data for this specialization.','note'));return}
  const header=el('div',undefined,'rotation-head');
  header.append(el('h2',mode==='pvp'?'PvP openers and priorities':'PvE rotations'),
- el('p','Each target-count view includes an opener and a gameplay rotation. Follow the opener at the start of combat, then repeat the gameplay priorities as their conditions become available.','muted'));
+ el('p','Follow the numbered opener from top to bottom (skip conditional steps that do not apply). Then restart at step 1 of the ongoing rotation whenever a spell is available.','muted'));
  root.append(header);
  const selector=el('div',undefined,'rotation-tabs'),choices=[['single','Single Target'],['aoe','AoE / Cleave']];
  for(const [id,label] of choices){
@@ -307,7 +334,7 @@ function renderRotations(){
  const current=set[rotationView]||set.single;
  root.append(el('h2',current.title),el('p',current.subtitle,'muted'));
  if(current.opener?.length){
-   root.append(guideHeading('Opener / setup','ability_warrior_charge'));
+   root.append(guideHeading('1 · Opening sequence','ability_warrior_charge'),el('p','Press in order. Conditions shown under each spell determine whether to skip a step.','rotation-sequence-hint'));
    const open=el('ol',undefined,'rotation-list rotation-opener');
    for(const [spell,description] of current.opener){
      const item=el('li',undefined,'rotation-step'),content=el('div',undefined,'rotation-step-copy');
@@ -316,14 +343,14 @@ function renderRotations(){
    }
    root.append(open);
  }
- root.append(guideHeading('Gameplay rotation · ongoing priority','ability_dualwield'));
+ root.append(guideHeading('Gameplay rotation · ongoing priority','ability_dualwield'),el('p','2 · After the opener, start from the top of this list and repeat.','rotation-sequence-hint'));
  const list=el('ol',undefined,'rotation-list');
  for(const [spell,description] of current.steps){
    const item=el('li',undefined,'rotation-step'),content=el('div',undefined,'rotation-step-copy');
    content.append(el('strong',spell),el('p',description));
    item.append(iconImage(spellArt[spell]||'inv_sword_04',spell),content);list.append(item)
  }
- root.append(list,el('p',current.tip,'note'));
+ root.append(list,el('p','Repeat from ongoing step 1. Use the first available action whose condition is met.','rotation-sequence-hint'));if(current.cooldown)root.append(el('p','Cooldowns and special situations: '+current.cooldown,'note'));root.append(el('p',current.tip,'note'));
  const sourceBox=el('div',undefined,'rotation-sources');
  sourceBox.append(el('small','Forever-specific guides (Wowhead is available as a separate reference):'));
  for(const [label,url] of current.sources)sourceBox.append(link(label,url));sourceBox.append(link('Mobalytics · WoW Forever class guide',cls==='warrior'?(mode==='pvp'?'https://mobalytics.gg/wow-forever/classes/warrior-pvp-guide':'https://mobalytics.gg/wow-forever/classes/fury-warrior-guide'):(mode==='pvp'?'https://mobalytics.gg/wow-forever/classes/frost-mage-guide-progress':'https://mobalytics.gg/wow-forever/classes/arcane-mage-guide-progress')));
