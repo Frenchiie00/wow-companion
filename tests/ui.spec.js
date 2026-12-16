@@ -66,6 +66,9 @@ test('rotation priorities and exact Fury Visor icon load',async({page})=>{
      await page.locator('#modes button').nth(mode).click();
      await page.locator('#sections button').nth(2).click();
      expect(await page.locator('.rotation-tabs button').count()).toBe(2);
+     await expect(page.locator('.rotation-opener')).toHaveCount(1);
+     const icons=await page.locator('.rotation-step img').evaluateAll(imgs=>imgs.map(i=>i.getAttribute('src')));
+     expect(icons.every(src=>src && !src.includes('questionmark'))).toBeTruthy();
      for(let i=0;i<2;i++){
        await page.locator('.rotation-tabs button').nth(i).click();
        expect(await page.locator('.rotation-step').count()).toBeGreaterThanOrEqual(2);
@@ -73,10 +76,26 @@ test('rotation priorities and exact Fury Visor icon load',async({page})=>{
        expect(text.length).toBeGreaterThan(25);
      }
 
+   if(cls===0 && mode===2){
+     await page.locator('.rotation-tabs button').nth(0).click();
+     const opener=await page.locator('.rotation-opener strong').allTextContents();
+     expect(opener).toEqual(['Bloodrage','Charge','Hamstring','Rend','Mortal Strike']);
+     const pressure=await page.locator('.rotation-list:not(.rotation-opener) strong').allTextContents();
+     expect(pressure).toContain('Whirlwind');
+     expect(pressure).toContain('Overpower');
+   }
+   if(cls===1 && mode===2){
+     await page.locator('.rotation-tabs button').nth(0).click();
+     const opener=await page.locator('.rotation-opener strong').allTextContents();
+     expect(opener).toEqual(['Ice Barrier','Frostbolt','Frost Nova','Frostbolt','Ice Lance']);
+   }
+
    if(cls===1 && mode!==2){
      await page.locator('.rotation-tabs button').nth(1).click();
      const damage=await page.locator('.rotation-step strong').allTextContents();
-     expect(damage).toEqual(['Flamestrike','Arcane Explosion']);
+     expect(damage).toEqual(['Flamestrike','Arcane Explosion','Flamestrike']);
+     const opener=await page.locator('.rotation-opener strong').allTextContents();
+     expect(opener).toEqual(['Flamestrike']);
      expect(damage).not.toContain('Blink');
      expect(damage).not.toContain('Presence of Mind');
      expect(damage).not.toContain('Blizzard');
