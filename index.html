@@ -266,7 +266,7 @@ function renderRotations(){
  if(!set){root.append(el('p','No rotation data for this specialization.','note'));return}
  const header=el('div',undefined,'rotation-head');
  header.append(el('h2',mode==='pvp'?'PvP openers and priorities':'PvE rotations'),
- el('p','Choose the target count, follow the opener when appropriate, then repeatedly check the priority conditions.','muted'));
+ el('p','Each target-count view includes an opener and a gameplay rotation. Follow the opener at the start of combat, then repeat the gameplay priorities as their conditions become available.','muted'));
  root.append(header);
  const selector=el('div',undefined,'rotation-tabs'),choices=[['single','Single Target'],['aoe','AoE / Cleave']];
  for(const [id,label] of choices){
@@ -287,7 +287,7 @@ function renderRotations(){
    }
    root.append(open);
  }
- root.append(guideHeading('Sustained damage priority','ability_dualwield'));
+ root.append(guideHeading('Gameplay rotation · ongoing priority','ability_dualwield'));
  const list=el('ol',undefined,'rotation-list');
  for(const [spell,description] of current.steps){
    const item=el('li',undefined,'rotation-step'),content=el('div',undefined,'rotation-step-copy');
