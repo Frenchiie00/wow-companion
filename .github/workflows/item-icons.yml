@@ -2,6 +2,7 @@ name: Generate exact equipment icons
 on:
   push:
     paths:
+      - 'index.html'
       - 'scripts/build-item-icons.cjs'
       - '.github/workflows/item-icons.yml'
   workflow_dispatch:
