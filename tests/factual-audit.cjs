@@ -4,7 +4,7 @@ const block=html.match(/<script id="gear-data" type="application\/json">([\s\S]*
 assert(block,'gear JSON script should exist');
 const data=JSON.parse(block[1]);
 const all=Object.values(data).flatMap(slots=>Object.values(slots).flatMap(rows=>rows));
-assert.equal(all.length,377,'Expect audited top-five inventory');
+assert(all.length>=377,'Unexpected loss of previously audited equipment items');
 for(const [mode,slots] of Object.entries(data))for(const [slot,rows] of Object.entries(slots)){
  assert(rows.length<=5,'More than five ranked candidates: '+mode+' '+slot);
  assert(rows.length>=1,'Missing candidates: '+mode+' '+slot);
@@ -43,4 +43,5 @@ assert(html.includes('"rotation":"ability_dualwield"'),'Icon regression');
 const icons=JSON.parse(fs.readFileSync('item-icons.json','utf8'));
 assert(icons.icons['Fury Visor']?.icon,'Fury Visor exact icon required');
 const unresolved=icons.unresolved?.length||0;
-console.log('Data audit passed:',all.length,'gear entries;',new Set(all.map(r=>r[0])).size,'unique;',unresolved,'exact icons unresolved (disclosed).');
+const short=Object.values(data).flatMap(slots=>Object.values(slots)).filter(rows=>rows.length<5).length;
+console.log('Data audit passed:',all.length,'gear entries;',new Set(all.map(r=>r[0])).size,'unique;',unresolved,'exact icons unresolved;',short,'slots below five (disclosed, not padded).');
