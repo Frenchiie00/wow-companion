@@ -65,13 +65,22 @@ test('rotation priorities and exact Fury Visor icon load',async({page})=>{
    for(const mode of [0,1,2]){
      await page.locator('#modes button').nth(mode).click();
      await page.locator('#sections button').nth(2).click();
-     expect(await page.locator('.rotation-tabs button').count()).toBe(4);
-     for(let i=0;i<4;i++){
+     expect(await page.locator('.rotation-tabs button').count()).toBe(2);
+     for(let i=0;i<2;i++){
        await page.locator('.rotation-tabs button').nth(i).click();
-       expect(await page.locator('.rotation-step').count()).toBeGreaterThan(3);
+       expect(await page.locator('.rotation-step').count()).toBeGreaterThanOrEqual(2);
        const text=await page.locator('.rotation-step').first().innerText();
        expect(text.length).toBeGreaterThan(25);
      }
+
+   if(cls===1 && mode!==2){
+     await page.locator('.rotation-tabs button').nth(1).click();
+     const damage=await page.locator('.rotation-step strong').allTextContents();
+     expect(damage).toEqual(['Flamestrike','Arcane Explosion']);
+     expect(damage).not.toContain('Blink');
+     expect(damage).not.toContain('Presence of Mind');
+     expect(damage).not.toContain('Blizzard');
+   }
    }
  }
  await page.locator('#classes button').first().click();
