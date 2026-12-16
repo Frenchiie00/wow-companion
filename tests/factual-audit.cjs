@@ -1,0 +1,38 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const block=html.match(/<script id="gear-data" type="application\/json">([\s\S]*?)<\/script>/);
+assert(block,'gear JSON script should exist');
+const data=JSON.parse(block[1]);
+const all=Object.values(data).flatMap(slots=>Object.values(slots).flatMap(rows=>rows));
+assert.equal(all.length,376,'Expect full tracker inventory');
+for(const row of all){
+ assert(row.length===3,'No unverified per-item DPS percentage in published data: '+row[0]);
+ assert(['e','r','g','x','l'].includes(row[1]),'Invalid rarity code for '+row[0]);
+ assert(row[2]&&row[2].length>0,'Item source annotation missing');
+}
+const quality={
+ 'Breastplate of Bloodthirst':'e',
+ 'Warbear Woolies':'r',
+ "Dryad's Wrist Bindings":'e',
+ 'Berserker Bracers':'e',
+ 'Fel Cape':'e'
+};
+for(const [name,rarity]of Object.entries(quality)){
+ const rows=all.filter(r=>r[0]===name);
+ assert(rows.length>0,'Item missing: '+name);
+ assert(rows.every(r=>r[1]===rarity),'Incorrect rarity: '+name);
+}
+for(const name of ['Thaloruun, Crown of the Wild King','Tempestwing Circlet','Gorget of Remorse','Crown of the Hollow Queen']){
+ const rows=all.filter(r=>r[0]===name);
+ assert(rows.length>0);
+ assert(rows.every(r=>/unconfirmed/i.test(r[2])),'Unsupported exact drop claim: '+name);
+}
+assert(!html.includes('Reported −'),'Unsupported DPS display should not return');
+assert(html.includes('a two-handed staff cannot be equipped together with an off-hand'),'Mage weapon incompatibility warning missing');
+assert(html.includes('No Wowhead links')||html.includes('no Wowhead links'),'Caveat missing');
+assert(html.includes('Art pending'),'Unknown icon must not be represented as verified');
+assert(html.includes('"rotation":"ability_dualwield"'),'Icon regression');
+const icons=JSON.parse(fs.readFileSync('item-icons.json','utf8'));
+assert(icons.icons['Fury Visor']?.icon,'Fury Visor exact icon required');
+const unresolved=icons.unresolved?.length||0;
+console.log('Data audit passed:',all.length,'gear entries;',new Set(all.map(r=>r[0])).size,'unique;',unresolved,'exact icons unresolved (disclosed).');
