@@ -49,7 +49,14 @@ assert(html.includes('WoW Forever custom items, stats, talents and drop sources 
 assert(html.includes('Art pending'),'Unknown icon must not be represented as verified');
 assert(html.includes('"rotation":"ability_dualwield"'),'Icon regression');
 const icons=JSON.parse(fs.readFileSync('item-icons.json','utf8'));
+const mapped=html.match(/const direct=(\\{[^\\n]*?\\});const lookup=/);
+assert(mapped,'Direct Forever item URL mapping missing');
+const direct=JSON.parse(mapped[1]);
+const uniqueNames=[...new Set(all.map(row=>row[0]))];
+const missingDirect=uniqueNames.filter(name=>!direct[name]&&!icons.icons[name]?.id);
+assert(missingDirect.length===0,'Item lacks a direct Forever-specific page or known client ID: '+missingDirect.join(', '));
+assert(uniqueNames.length===310,'Unexpected missing or added item names; verify source mappings and icons');
 assert(icons.icons['Fury Visor']?.icon,'Fury Visor exact icon required');
 const unresolved=icons.unresolved?.length||0;
 const short=Object.values(data).flatMap(slots=>Object.values(slots)).filter(rows=>rows.length<5).length;
-console.log('Data audit passed:',all.length,'gear entries;',new Set(all.map(r=>r[0])).size,'unique;',unresolved,'exact icons unresolved in current manifest;',short,'slots below five;',allUnverified.length,'rows with explicitly unconfirmed rarity.');
+console.log('Data audit passed:',all.length,'gear entries;',uniqueNames.length,'unique; 0 missing direct item IDs;',unresolved,'exact icons unresolved;',short,'slots below five;',allUnverified.length,'rows with explicitly unconfirmed rarity.');
