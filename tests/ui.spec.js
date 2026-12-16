@@ -119,15 +119,27 @@ test('rotation priorities and exact Fury Visor icon load',async({page})=>{
      expect(opener).toEqual(['Ice Barrier','Frostbolt','Frost Nova','Frostbolt','Ice Lance']);
    }
 
-   if(cls===1 && mode!==2){
+   if(cls===0 && mode!==2){
+     await page.locator('.rotation-tabs button').nth(0).click();
+     expect(await page.locator('.rotation-opener strong').allTextContents()).toEqual(['Battle Shout','Bloodrage','Charge','Whirlwind','Bloodthirst']);
+     const loop=await page.locator('.rotation-list:not(.rotation-opener) strong').allTextContents();
+     expect(loop[1]).toBe('Whirlwind');
+     expect(loop).toContain('Heroic Strike');
      await page.locator('.rotation-tabs button').nth(1).click();
-     const damage=await page.locator('.rotation-step strong').allTextContents();
-     expect(damage).toEqual(['Flamestrike','Arcane Explosion','Flamestrike']);
+     expect(await page.locator('.rotation-opener strong').allTextContents()).toEqual(['Battle Shout','Bloodrage','Whirlwind','Bloodthirst']);
+   }
+   if(cls===1 && mode!==2){
+     await page.locator('.rotation-tabs button').nth(0).click();
+     expect(await page.locator('.rotation-opener strong').allTextContents()).toEqual(['Pyroblast','Arcane Power','Fire Blast','Arcane Blast']);
+     await page.locator('.rotation-tabs button').nth(1).click();
+     const damage=await page.locator('.rotation-list:not(.rotation-opener) strong').allTextContents();
+     expect(damage).toEqual(['Arcane Explosion','Mana Ruby','Arcane Explosion']);
      const opener=await page.locator('.rotation-opener strong').allTextContents();
-     expect(opener).toEqual(['Flamestrike']);
+     expect(opener).toEqual(['Flamestrike','Arcane Power','Arcane Explosion']);
      expect(damage).not.toContain('Blink');
      expect(damage).not.toContain('Presence of Mind');
      expect(damage).not.toContain('Blizzard');
+     await expect(page.locator('#content')).toContainText('Mobalytics · Asuna_qt Arcane AoE guide');
    }
    }
  }
