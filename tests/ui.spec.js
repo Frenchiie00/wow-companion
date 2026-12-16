@@ -94,3 +94,31 @@ test('rotation priorities and exact Fury Visor icon load',async({page})=>{
  await expect(fury.locator('.item-icon')).toHaveAttribute('src',/inv_helmet_01/);
  expect(errors).toEqual([]);
 });
+
+test('every ranked enchant and consumable has an icon; rotations use swords',async({page})=>{
+ const errors=[];page.on('pageerror',err=>errors.push(err.message));
+ await page.goto(url);
+ const icon=page.locator('#sections button').nth(2).locator('img');
+ await expect(icon).toHaveAttribute('src',/ability_dualwield\.jpg/);
+ await expect(icon).not.toHaveAttribute('src',/questionmark/);
+ for(const cls of [0,1]){
+   await page.locator('#classes button').nth(cls).click();
+   for(const mode of [0,1,2]){
+     await page.locator('#modes button').nth(mode).click();
+     await page.locator('#sections button').nth(3).click();
+     const ranks=page.locator('.ranked-enchant-option');
+     const icons=page.locator('.ranked-enchant-icon');
+     expect(await ranks.count()).toBeGreaterThan(15);
+     expect(await icons.count()).toBe(await ranks.count());
+     const spend=page.locator('.spend-list li');
+     expect(await spend.count()).toBeGreaterThan(4);
+     expect(await page.locator('.spend-item-head img').count()).toBe(await spend.count());
+     const full=page.locator('.full-consumable-row');
+     expect(await full.count()).toBeGreaterThan(5);
+     expect(await page.locator('.full-consumable-row img').count()).toBe(await full.count());
+     const bad=await page.locator('.ranked-enchant-icon, .spend-item-head img, .full-consumable-row img').evaluateAll(els=>els.filter(e=>!e.getAttribute('src')||e.getAttribute('src').includes('questionmark')).map(e=>e.outerHTML));
+     expect(bad).toEqual([]);
+   }
+ }
+ expect(errors).toEqual([]);
+});
