@@ -4,7 +4,11 @@ const block=html.match(/<script id="gear-data" type="application\/json">([\s\S]*
 assert(block,'gear JSON script should exist');
 const data=JSON.parse(block[1]);
 const all=Object.values(data).flatMap(slots=>Object.values(slots).flatMap(rows=>rows));
-assert.equal(all.length,376,'Expect full tracker inventory');
+assert.equal(all.length,377,'Expect audited top-five inventory');
+for(const [mode,slots] of Object.entries(data))for(const [slot,rows] of Object.entries(slots)){
+ assert(rows.length<=5,'More than five ranked candidates: '+mode+' '+slot);
+ assert(rows.length>=1,'Missing candidates: '+mode+' '+slot);
+}
 for(const row of all){
  assert(row.length===3,'No unverified per-item DPS percentage in published data: '+row[0]);
  assert(['e','r','g','x','l'].includes(row[1]),'Invalid rarity code for '+row[0]);
@@ -29,7 +33,8 @@ for(const name of ['Thaloruun, Crown of the Wild King','Tempestwing Circlet','Go
 }
 assert(!html.includes('Reported −'),'Unsupported DPS display should not return');
 assert(html.includes('a two-handed staff cannot be equipped together with an off-hand'),'Mage weapon incompatibility warning missing');
-assert(html.includes('No Wowhead links')||html.includes('no Wowhead links'),'Caveat missing');
+assert(html.includes('wowheadLookup'),'Optional Wowhead references missing');
+assert(html.includes('WoW Forever custom items, stats, talents and drop sources can differ'),'Wowhead discrepancy warning missing');
 assert(html.includes('Art pending'),'Unknown icon must not be represented as verified');
 assert(html.includes('"rotation":"ability_dualwield"'),'Icon regression');
 const icons=JSON.parse(fs.readFileSync('item-icons.json','utf8'));
