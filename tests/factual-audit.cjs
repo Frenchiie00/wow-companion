@@ -41,7 +41,7 @@ assert(html.includes('a two-handed staff cannot be equipped together with an off
 assert(!/mythicsim/i.test(html),'Disallowed MythicSim source in website');
 assert(html.includes('https://wowsims.com/forever/'),'WoWSims Forever source missing');
 assert(html.includes('Top 5 · '),'Top five heading missing');
-assert(html.includes('Five named choices per slot'),'New Top 5 guide disclosure missing');
+assert(html.includes('All slots show exactly five named equipment candidates'),'New Top 5 guide disclosure missing');
 assert(html.includes('Cross-mode fallback: PvP rank not independently verified'),'PvP unranked fallback disclosure missing');
 assert(html.includes('Warcraft Logs Forever'),'Warcraft Logs source missing');
 assert(html.includes('wowheadLookup'),'Optional Wowhead references missing');
