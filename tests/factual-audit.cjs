@@ -33,6 +33,9 @@ for(const name of ['Thaloruun, Crown of the Wild King','Tempestwing Circlet','Go
 }
 assert(!html.includes('Reported −'),'Unsupported DPS display should not return');
 assert(html.includes('a two-handed staff cannot be equipped together with an off-hand'),'Mage weapon incompatibility warning missing');
+assert(!/mythicsim/i.test(html),'Disallowed MythicSim source in website');
+assert(html.includes('https://wowsims.com/forever/'),'WoWSims Forever source missing');
+assert(html.includes('Top 5 · '),'Top five heading missing');
 assert(html.includes('wowheadLookup'),'Optional Wowhead references missing');
 assert(html.includes('WoW Forever custom items, stats, talents and drop sources can differ'),'Wowhead discrepancy warning missing');
 assert(html.includes('Art pending'),'Unknown icon must not be represented as verified');
