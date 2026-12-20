@@ -4,7 +4,7 @@ const block=html.match(/<script id="gear-data" type="application\/json">([\s\S]*
 assert(block,'gear JSON script should exist');
 const data=JSON.parse(block[1]);
 const all=Object.values(data).flatMap(slots=>Object.values(slots).flatMap(rows=>rows));
-assert(all.length===515,'Every one of 103 equipment slots must have five candidates');
+assert(all.length===685,'Every one of 137 equipment slots must have five candidates');
 for(const [mode,slots] of Object.entries(data))for(const [slot,rows] of Object.entries(slots)){
  assert(rows.length===5,'Exactly five candidates required: '+mode+' '+slot);
  assert(new Set(rows.map(r=>r[0])).size===5,'Duplicate item in slot '+mode+' '+slot);
@@ -57,7 +57,7 @@ const direct=JSON.parse(html.slice(directStart,directEnd));
 const uniqueNames=[...new Set(all.map(row=>row[0]))];
 const missingDirect=uniqueNames.filter(name=>!direct[name]&&!icons.icons[name]?.id);
 assert(missingDirect.length===0,'Item lacks a direct Forever-specific page or known client ID: '+missingDirect.join(', '));
-assert(uniqueNames.length===310,'Unexpected missing or added item names; verify source mappings and icons');
+assert(uniqueNames.length===355,'Unexpected missing or added item names; verify source mappings and icons');
 assert(icons.icons['Fury Visor']?.icon,'Fury Visor exact icon required');
 const unresolved=icons.unresolved?.length||0;
 const short=Object.values(data).flatMap(slots=>Object.values(slots)).filter(rows=>rows.length<5).length;
