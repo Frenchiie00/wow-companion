@@ -2,12 +2,13 @@ const { test, expect } = require('@playwright/test');
 const url = 'http://127.0.0.1:8765/';
 
 test('all class, mode and guide combinations fit the viewport',async({page})=>{
+ test.setTimeout(90000);
   const errors=[];
   page.on('pageerror',err=>errors.push(err.message));
   for(const width of [320,375,768,1280,1920]){
     await page.setViewportSize({width,height:950});
     await page.goto(url);
-    for(const cls of [0,1]){
+    for(const cls of [0,1,2]){
       await page.locator('#classes button').nth(cls).click();
       for(const mode of [0,1,2]){
         await page.locator('#modes button').nth(mode).click();
@@ -30,9 +31,10 @@ test('all class, mode and guide combinations fit the viewport',async({page})=>{
 });
 
 test('all slot views and checklist controls work',async({page})=>{
+ test.setTimeout(90000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);
-  for(const cls of [0,1]){
+  for(const cls of [0,1,2]){
     await page.locator('#classes button').nth(cls).click();
     for(const mode of [0,1,2]){
       await page.locator('#modes button').nth(mode).click();
@@ -57,9 +59,10 @@ test('all slot views and checklist controls work',async({page})=>{
 
 
 test('BiS item entries have Forever source, Mobalytics, and Classic-only reference links',async({page})=>{
+ test.setTimeout(90000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url);
- for(const cls of [0,1]){
+ for(const cls of [0,1,2]){
    await page.locator('#classes button').nth(cls).click();
    for(const mode of [0,1,2]){
      await page.locator('#modes button').nth(mode).click();
@@ -75,7 +78,7 @@ test('BiS item entries have Forever source, Mobalytics, and Classic-only referen
          const links=await card.locator('.item-source-links a').evaluateAll(a=>a.map(x=>({text:x.textContent,url:x.href})));
          expect(links.length).toBe(3);
          expect(links[0].url).toMatch(/foreverdb\.net|questcorehq\.com\/wowdb\/forever|gearinsight\.app\/wow\/en\/forever|google\.com\/search/);
-         expect(links[1].url).toContain('mobalytics.gg/wow-forever/');
+         expect(links[1].url).toContain(cls===2 && mode===1?'swingtimer.com/bis/frost-mage/':'mobalytics.gg/wow-forever/');
          expect(links[2].url).toContain('wowhead.com/classic/');
          expect(links.every(l=>!(/wowhead.com\/(retail|item=)/.test(l.url)))).toBeTruthy();
        }
@@ -86,10 +89,11 @@ test('BiS item entries have Forever source, Mobalytics, and Classic-only referen
 });
 
 test('rotation priorities and exact Fury Visor icon load',async({page})=>{
+ test.setTimeout(90000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url);
  await page.locator('#sections button').nth(2).click();
- for(const cls of [0,1]){
+ for(const cls of [0,1,2]){
    await page.locator('#classes button').nth(cls).click();
    for(const mode of [0,1,2]){
      await page.locator('#modes button').nth(mode).click();
@@ -157,12 +161,13 @@ test('rotation priorities and exact Fury Visor icon load',async({page})=>{
 });
 
 test('every ranked enchant and consumable has an icon; rotations use swords',async({page})=>{
+ test.setTimeout(90000);
  const errors=[];page.on('pageerror',err=>errors.push(err.message));
  await page.goto(url);
  const icon=page.locator('#sections button').nth(2).locator('img');
  await expect(icon).toHaveAttribute('src',/ability_dualwield\.jpg/);
  await expect(icon).not.toHaveAttribute('src',/questionmark/);
- for(const cls of [0,1]){
+ for(const cls of [0,1,2]){
    await page.locator('#classes button').nth(cls).click();
    for(const mode of [0,1,2]){
      await page.locator('#modes button').nth(mode).click();
